@@ -1,0 +1,2863 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html{
+    scroll-behavior: smooth;
+}
+
+body{
+    background-color: rgb(255, 255, 255);
+    margin: 0;
+    padding: 0;
+}
+
+header{
+    background-color: white;
+    border-bottom: 2px solid black;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    height: 75px;
+}
+
+a{
+    color: black;
+    text-decoration: none;
+}
+
+nav{
+    position: absolute;
+    transform: translateX(-50%);
+    left: 50%;
+    display: flex;
+    gap: 40px;
+}
+
+p, h1, h2, h3, h4, h5, h6{
+    margin: 0;
+    padding: 0;
+}
+
+i{
+    font-size: 1.75rem;
+}
+
+/*----------------------------------------------------------------------------------------------------------------------------------*/
+
+.footer{
+    padding-top: 30px;
+    margin-top: 50px;
+    padding-bottom: 50px;
+    background-color: rgb(247, 247, 249);
+}
+
+.footer hr{
+    margin-top: 25px;
+    margin-left: 20%;
+    margin-right: 20%;
+    width: auto;
+    background-color: black;
+    height: 1px;
+}
+
+.footer_info{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+    margin-left: 10%;
+    margin-right: 10%;
+    font-weight: 400;
+    font-family: 'Roboto', sans-serif;
+    font-size: 1.25rem;
+}
+
+.footer i{
+    font-size: 20px;
+    color: white;
+    border-radius: 100%;
+    width: 35px;
+    height: 35px;
+    background-color: rgb(24, 110, 1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.footer h2{
+    margin-bottom: 25px;
+    font-weight: 700;
+    font-family: 'Roboto', sans-serif;
+    font-size: 1.5rem;
+}
+
+.footer_contato{
+    display: flex;
+    flex-direction: column;
+    row-gap: 5px;
+}
+
+.footer_contato_item, .footer_redesocial_item{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+}
+
+.footer_links{
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    row-gap: 7.5px;
+}
+
+.footer_links a:hover{
+    text-decoration: underline;
+}
+
+.footer_redessociais{
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    row-gap: 5px;
+}
+
+.footer_redesocial_item a:hover{
+    text-decoration: underline;
+}
+
+.footer_direitos{
+    margin-left: 20%;
+    margin-top: 10px;
+    color: rgb(90, 90, 90);
+    font-weight: 400;
+    font-family: 'Roboto', sans-serif;
+    font-size: 1rem;
+}
+
+/*----------------------------------------------------------------------------------------------------------------------------------*/
+
+.menu_header{
+    font-weight: 700;
+    font-family: 'Roboto', sans-serif;
+    font-size: 1.5rem;
+}
+
+.titulo_header{
+    font-weight: 900;
+    font-family: 'Roboto', sans-serif;
+    font-size: 1.5rem;
+}
+.titulo_admin_header{
+    font-weight: 900;
+    font-family: 'Roboto', sans-serif;
+    font-size: 1.5rem;
+}
+
+.logotipo_upi_header{
+    height: 65px;
+    width: auto;
+    margin-left: 5px;
+    margin-right: 5px;
+}
+
+.logotipo_upi_header:hover{
+    transition: 0.2s;
+    transform: scale(1.1);
+    cursor: pointer;
+}
+
+.opcao_header{
+    position: relative;
+}
+
+.opcao_header::after{
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0px;
+    width: 0;
+    height: 3px;
+    background-color: rgb(24, 110, 1);
+    transform: translateX(-50%);
+    transition: 0.3s ease;
+}
+
+.opcao_header:hover::after, .opcao_header.ativo::after{
+    width: 100%;
+}
+
+.opcao_header:hover{
+    color: rgb(24, 110, 1);
+}
+
+.opcao_header_ativo{
+    color: rgb(24, 110, 1);;
+    border-bottom: 3px solid rgb(24, 110, 1);
+}
+
+.redes_sociais_header{
+    margin-right: 25px;
+    margin-left: auto;
+    display: flex;
+    gap: 10px;
+}
+
+.botao_header{
+    background-color: black;
+    border-radius: 100%;
+    border: 2px solid white;
+    width: 2.75rem;
+    height: 2.75rem;
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    color: white;
+}
+
+
+.botao_header:hover{
+    transition: 0.2s;
+    transform: scale(1.1);
+    cursor: pointer;
+    opacity: 70%;
+}
+
+.botao_header_menu{
+    display: none;
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    z-index: 100;
+}
+
+.botao_header_menu i{
+    font-size: 2.25rem;
+    color: black;
+}
+
+.menu_modal{
+    display: none;
+}
+
+
+
+#meuModal,
+#modalEstrutura,
+#modalMirins,
+#modalPreMilitar,
+.modal-projeto {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80%;
+    max-width: 900px;
+    height: 80vh;
+    background-color: #ffffff;
+    padding: 30px;
+    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.4);
+    border-radius: 10px;
+    z-index: 9999;
+    overflow-y: auto;
+}
+
+
+
+
+
+
+/*----------------------------------------------------------------------------------------------------------------------------------*/
+
+.admin_header{
+    margin-right: 25px;
+    margin-left: auto;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.admin_header h2{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+}
+
+.admin_header_info{
+    margin-right: 20px;
+    display: flex;
+    flex-direction: row;
+    gap: 30px;
+}
+
+.admin_header_info p{
+    font-size: 1.25rem;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 700;
+    color: rgb(24, 110, 1);
+}
+
+.admin_header_info i{
+    font-size: 2rem;
+    color: rgb(24, 110, 1);
+}
+
+.body_admin{
+    margin: 0;
+    background-color: rgb(247, 247, 249);
+}
+
+.logotipo_upi_admin_header{
+    height: 65px;
+    width: auto;
+    margin-left: 5px;
+    margin-right: 5px;
+}
+
+.logotipo_upi_admin_header:hover{
+    transition: 0.2s;
+    transform: scale(1.1);
+    cursor: pointer;
+}
+
+.layout_admin {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+}
+
+.admin_desenvolvimento{
+    margin-left: 30%;
+    margin-top: 20%;
+    font-size: 1.5rem;
+    color: rgb(117, 117, 117);
+    opacity: 30%;
+    font-weight: 700;
+    font-family: 'Roboto', sans-serif;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 30px;
+}
+
+.admin_desenvolvimento i{
+    font-size: 3rem;
+}
+
+.conteudo_admin{
+    margin-left: 15vw;
+    width: 84vw;
+    max-width: 100vw;
+    height: 100vh;
+    min-width: 0;
+    margin: 0;
+    box-sizing: border-box;
+    flex: 1;
+}
+
+.titulo_admin{
+    margin-top: 25px;
+    margin-left: 40px;
+    width: 80vw;
+}
+
+.titulo_admin h1{
+    color: rgb(24, 110, 1);
+    font-size: 2.5rem;
+    font-weight: 700;
+    font-family: 'Roboto', sans-serif;
+}
+
+.titulo_admin p{
+    color: rgb(117, 117, 117);
+    font-size: 1.25rem;
+    font-weight: 700;
+    font-family: 'Roboto', sans-serif;
+}
+
+.mensagens{
+    margin-left: 40px;
+    margin-top: 50px;
+    max-height: 60vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background-color: rgb(235, 235, 235);
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.12);
+    padding: 25px;
+    width: 80vw;
+    border-radius: 5px;
+}
+
+.mensagens h1{
+    color: rgb(24, 110, 1);
+    font-size: 2rem;
+    font-weight: 900;
+    font-family: 'Roboto', sans-serif;
+    margin-bottom: 15px;
+}
+
+#listaMensagens{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+}
+
+.card_mensagem{
+   background-color: rgb(255, 255, 255);
+   padding: 15px;
+   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+   border-radius: 10px;
+   width: 100%;
+   transition: 0.2s;
+}
+
+.card_mensagem:hover{
+    transition: 0.2s;
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+}
+
+.card_mensagem hr{
+    margin-top: 3px;
+    background-color: rgb(117, 117, 117);
+    height: 0.75px;
+}
+
+.card_mensagem h1{
+    font-size: 1.5rem;
+    color: rgb(24, 110, 1);
+    margin: 0;
+    font-weight: 800;
+}
+
+.card_mensagem h3{
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: black;
+    margin-top: 5px;
+    margin-bottom: 10px;
+}
+
+.card_mensagem h2{
+    font-size: 1rem;
+    color: black;
+    margin-top: 7.5px;
+}
+
+.conteudo_mensagem p{
+    max-width: 100%;
+    overflow-wrap: break-word;
+    margin-top: 5px;
+    margin-bottom: 5px;
+    font-weight: 400;
+}
+
+.botao_header_sair{
+    transition: 0.2s;
+    background: none;
+    width: 90px;
+    border: 2.5px solid rgb(255, 0, 0);
+    border-radius: 5px;
+    padding-top: 2px;
+    padding-bottom: 2px;
+    transition: 0.2s;
+    color: rgb(255, 0, 0);
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+.botao_header_sair p{
+    transition: 0.2s;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.botao_header_sair p:hover{
+    transition: 0.2s;
+    color: white;
+}
+
+.botao_header_sair:hover{
+    transition: 0.2s;
+    background: rgb(255, 0, 0, 0.7);
+    color: white;
+    transform: scale(1.1);
+    cursor: pointer;
+}
+
+.menu_admin{
+    background-color: rgb(28, 64, 11);
+    top: 75px;
+    width: 15vw;
+    flex-shrink: 0;
+    flex: 0 0 15vw;
+    box-sizing: border-box;
+    margin: 0;
+    min-height: 100vh;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.item_menu_admin{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    margin-left: 7.5%;
+    color: white;
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-top: 20px;
+    padding: 10px;
+    background: none;
+}
+
+.menu_admin button{
+    border: none;
+    text-align: left;
+}
+
+.item_menu_admin:hover{
+    background-color: rgb(24, 110, 1);
+    width: 85%;
+    border-radius: 5px;
+    cursor: pointer;
+    transform: scale(1.05);
+    transition: 0.2s;
+}
+
+.item_menu_admin p{
+    color: white;
+    font-size: 1.25rem;
+    font-weight: 600;
+    font-family: 'Roboto', sans-serif;
+}
+
+#item_menu_admin_ativo{
+    background-color: rgb(24, 110, 1);
+    width: 85%;
+    border-radius: 5px;
+    border-bottom: 2px solid white;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    margin-left: 7.5%;
+    color: white;
+    font-size: 1.20rem;
+    font-weight: 600;
+    margin-top: 20px;
+    padding: 10px;
+}
+
+.item_menu_admin_ativo button{
+    color: white;
+}
+
+.insercoes{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    margin-top: 25px;
+}
+
+.insercoes button{
+    background-color: white;
+    border-radius: 10px;
+    border: none;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    padding: 15px;
+    transition: 0.2s;
+    font-size: 1.25rem;
+    font-weight: 500;
+    font-family: 'Roboto', sans-serif;
+    width: 17%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-around;
+    gap: 10px;
+    margin-bottom: 50px;
+}
+
+.insercoes button:hover{
+    transition: 0.2s;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.24);
+    transform: scale(1.025);
+    outline: 2px solid rgb(24, 110, 1);
+}
+
+.insercoes i{
+    color: rgb(24, 110, 1);
+    font-size: 2rem;
+}
+
+#exibirInsercoes{
+    display: grid;
+    justify-content: center;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    max-height: 60vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background-color: rgb(235, 235, 235);
+    margin-left: 10%;
+    margin-right: 10%;
+    padding: 0px;
+    border-radius: 10px;
+    background-color: transparent;
+    padding: 20px;
+    gap: 20px;
+}
+
+.resp_insercoes{
+    font-size: 1.25rem;
+    font-weight: 500;
+    font-family: 'Roboto', sans-serif;
+    background-color: white;
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+    border-bottom: 2px solid rgb(24, 110, 1);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+/*----------------------------------------------------------------------------------------------------------------------------------*/
+
+.carrossel{
+    position: relative;
+    width: 100%;
+    height: 60vh;
+    overflow: hidden;
+}
+
+.carrossel img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 8s linear;
+}
+
+.overlay_inicio{
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to right,
+        rgba(0, 0, 0, 0.95),
+        rgba(0, 0, 0, 0.85),
+        rgba(0, 0, 0, 0.7),
+        rgba(0, 0, 0, 0.5),
+        rgba(0, 0, 0, 0.2),
+        rgba(0, 0, 0, 0)
+    );
+    z-index: 1;
+}
+
+.banner_info{
+    position: absolute;
+    top: 45%;
+    bottom: auto;
+    left: 3%;
+    transform: translateY(-50%);
+    color: white;
+    z-index: 2;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 700;
+    font-size: 2.5rem;
+}
+
+.banner_info hr{
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.banner_info h2{
+    margin-bottom: 10px;
+}
+
+.banner_info p{
+    margin-top: 5px;
+    font-weight: 400;
+    font-size: 1.25rem;
+}
+
+.menu_banner{
+    display: flex;
+    margin-top: 2.5vh;
+    gap: 35px;
+}
+
+.botao_conhecer_banner{
+    background-color: rgb(24, 110, 1);
+    border-radius: 8px;
+    color: white;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 500;
+    font-size: 1rem;
+    border: none;
+    width: 30%;
+    height: 4.5vh;
+}
+
+.botao_cadastrar_banner{
+    background: none;
+    border-radius: 8px;
+    color: white;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 500;
+    font-size: 1rem;
+    border: 1.5px solid white;
+    width: 30%;
+    height: 4.5vh;
+}
+
+.botao_conhecer_banner:hover{
+    transition: 0.2s;
+    transform: translateY(-2px);
+    cursor: pointer;
+    background-color: rgba(24, 110, 1, 0.6);
+}
+
+.botao_cadastrar_banner:hover{
+    transition: 0.2s;
+    transform: translateY(-2px);
+    cursor: pointer;
+    background-color: rgba(255, 255, 255, 0.5)
+}
+
+/*----------------------------------------------------------------------------------------------------------------------------------*/
+
+.sobre_a_upi{
+    align-items: start;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 50px;
+    margin-top: 3%;
+    width: 90%;
+    max-width: 1400px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.sobre_a_upi img{
+    height: 450px;
+    border-radius: 10px;
+    width: auto;
+}
+
+.info_sobre_a_upi{
+    flex: 1;
+}
+
+.info_sobre_a_upi h3{
+    color: rgb(24, 110, 1);
+    font-family: 'Roboto', sans-serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+}
+
+.info_sobre_a_upi h2{
+    margin-top: 10px;
+    color: black;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 800;
+    font-size: 1.75rem;
+}
+
+.info_sobre_a_upi hr{
+    margin-top: 10px;
+    background-color: black;
+    height: 3px;
+    width: 55%;
+}
+
+.info_sobre_a_upi p{
+    margin-top: 15px;
+    margin-left: auto;
+    color: black;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 350;
+    font-size: 1.2rem;
+}
+
+.botao_saibamais_sobre{
+    background-color: rgb(24, 110, 1);
+    border-radius: 5px;
+    color: white;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 500;
+    font-size: 1rem;
+    border: none;
+    width: 25%;
+    height: 3.5vh;
+    margin-top: 15px;
+}
+
+.botao_saibamais_sobre:hover{
+    transition: 0.2s;
+    transform: translateY(-2px);
+    cursor: pointer;
+    background-color: rgba(24, 110, 1, 0.6);
+}
+
+#sobre_a_upi{
+    scroll-margin-top: 150px
+}
+
+/*----------------------------------------------------------------------------------------------------------------------------------*/
+
+.banner_galeria{
+    position: relative;
+    width: 100%;
+    height: 25vh;
+    overflow: hidden;
+}
+
+.banner_galeria img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.overlay_galeria{
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to right,
+        rgba(23, 40, 11, 1),
+        rgba(28, 64, 11, 0.9),
+        rgba(28, 64, 11, 0.8),
+        rgba(28, 64, 11, 0.7)
+    );
+    z-index: 1;
+}
+
+.banner_galeria_info{
+    position: absolute;
+    top: 45%;
+    bottom: auto;
+    left: 3%;
+    transform: translateY(-50%);
+    color: white;
+    z-index: 2;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 700;
+    font-size: 2rem;
+}
+
+.banner_galeria_info hr{
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.banner_galeria_info h2{
+    margin-bottom: 10px;
+}
+
+.banner_galeria_info p{
+    margin-top: 5px;
+    font-weight: 400;
+    font-size: 1.25rem;
+}
+
+/*----------------------------------------------------------------------------------------------------------------------------------*/
+
+.filtros_acima{
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 30px;
+    margin-left: 5%;
+    margin-right: 5%;
+}
+
+.filtros_abaixo{
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+    margin-left: 5%;
+    margin-right: 5%;
+}
+
+.filtros button{
+    background: none;
+    border-radius: 8px;
+    color: rgb(23, 40, 11);
+    font-family: 'Roboto', sans-serif;
+    font-weight: 500;
+    font-size: 1rem;
+    border: 1.5px solid rgb(23, 40, 11);
+    width: 15%;
+    height: 3.5vh;
+    transition: 0.2s;
+}
+
+.filtros button:hover{
+    transition: 0.2s;
+    transform: translateY(-2px);
+    cursor: pointer;
+    background-color: rgba(24, 110, 1, 0.3);
+}
+
+/*----------------------------------------------------------------------------------------------------------------------------------*/
+
+#div_galeria{
+    margin-top: 30px;
+    margin-bottom: 10px;
+    margin-left: 5%;
+    margin-right: 5%;
+}
+
+.foto{
+    width: 100%;
+}
+
+.foto img{
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+    border-radius: 5px;
+    border-bottom: black 3px solid;
+}
+
+.foto img:hover{
+    transition: 0.2s;
+    transform: scale(1.01);
+    cursor: pointer;
+    opacity: 80%;
+}
+
+#div_galeria {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+@media(max-width: 1024px){
+
+    .galeria{
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+/*----------------------------------------------------------------------------------------------------------------------------------*/
+
+
+.titulo{
+    color:rgb(0, 0, 0);
+    margin-bottom: 40px;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 500;
+    font-size: 1rem;
+}
+
+.titulo h2{
+    color:#4CAF50;
+}
+
+.titulo h1{
+    font-size:45px;
+    width:700px;
+    max-width:90%;
+}
+
+.formulario{
+    position:relative;
+    background:white;
+    width:700px;
+    max-width:90%;
+    padding:40px;
+    border-radius:15px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+    margin-bottom:50px;
+}
+
+.linha{
+    display:flex;
+    gap:15px;
+}
+
+.formulario input{
+    width:100%;
+    padding:15px;
+    margin-bottom:15px;
+    border:none;
+    background:#f0f0f0;
+    border-radius:8px;
+    font-size:16px;
+}
+
+.botaocadastro{
+    width:100%;
+    padding:15px;
+    border:none;
+    background:#2e7d32;
+    color:white;
+    font-size:18px;
+    border-radius:8px;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+.botaocadastro:hover{
+    background:#216926;
+    transition: 0.2s;
+    transform: scale(1.025);
+}
+
+/*==============================================================================================================================================*/
+
+
+.card1_projetos{
+    border-radius: 20px;
+    box-shadow: 5px 5px 10px 
+    rgba(0,0,0,0.3);
+    margin-top: 10px;
+}
+
+.card2_projetos{
+    border-radius: 20px;
+    box-shadow: 5px 5px 10px 
+    rgba(0,0,0,0.3);
+    margin-bottom: 10px;
+    
+}
+
+.foto1{
+    
+    border-radius: 10px;
+   
+}
+
+.foto2{
+    
+    border-radius: 10px;
+   
+}
+
+.aha1{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color:rgb(24, 110, 1);
+    margin-bottom: 40px;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 700;
+    font-size: 2rem;
+}
+
+.aha2{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color:rgb(24, 110, 1);
+    margin-bottom: 40px;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 700;
+    font-size: 2rem;
+}
+
+.p1{
+    margin-left: 11%;
+    text-align: justify;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 500;
+    font-size: 27px;
+    margin-bottom: 100px;
+    
+}
+
+.p2{
+    margin-left: 11%;
+    text-align: justify;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 500;
+    font-size: 27px;
+    margin-bottom: 100px;
+}
+
+
+.card1_conteudo{
+    margin-left: 5%;
+    align-items: center;
+    margin-top: 30px;
+    display: flex;
+    flex-direction: row;
+    padding-bottom: 80px;
+}
+
+.card2_conteudo{
+    margin-top: 30px;
+    display: flex;
+    flex-direction: row;
+    padding-bottom: 80px;
+    margin-left: 5%;
+    align-items: center;
+}
+
+
+
+.botao1 {
+margin-left: 50%;
+margin-bottom: 30px;
+display: inline-block;
+padding: 15px 35px;
+background: linear-gradient(135deg, #2e7d32, #1b5e20);
+color: white;
+text-decoration: none;
+font-size:25px;
+font-weight: bold;
+border: 2px solid #8bc34a;
+border-radius: 8px;
+cursor: pointer;
+transition: all 0.3s ease;
+box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+text-transform: uppercase;
+letter-spacing: 1px;
+}
+
+.botao1:hover {
+background: linear-gradient(135deg, #388e3c, #2e7d32);
+transform: translateY(-3px);
+box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+}
+
+.botao1:active {
+transform: scale(0.96);
+}
+
+.botao2 {
+margin-left: 50%;
+margin-bottom: 30px;
+display: inline-block;
+padding: 15px 35px;
+background: linear-gradient(135deg, #2e7d32, #1b5e20);
+color: white;
+text-decoration: none;
+font-size: 25px;
+font-weight: bold;
+border: 2px solid #8bc34a;
+border-radius: 8px;
+cursor: pointer;
+transition: all 0.3s ease;
+box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+text-transform: uppercase;
+letter-spacing: 1px;
+}
+
+.botao2:hover {
+background: linear-gradient(135deg, #388e3c, #2e7d32);
+transform: translateY(-3px);
+box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+}
+
+.botao2:active {
+transform: scale(0.96);
+}
+
+
+
+/*=================================================================================================================================================*/
+
+
+
+.banner_contato{
+    position: relative;
+    width: 100%;
+    height: 25vh;
+    overflow: hidden;
+}
+
+.banner_contato img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.overlay_contato{
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to right,
+        rgba(23, 40, 11, 1),
+        rgba(28, 64, 11, 0.9),
+        rgba(28, 64, 11, 0.8),
+        rgba(28, 64, 11, 0.7)
+    );
+    z-index: 1;
+}
+
+.banner_contato_info{
+    position: absolute;
+    top: 45%;
+    bottom: auto;
+    left: 3%;
+    transform: translateY(-50%);
+    color: white;
+    z-index: 2;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 700;
+    font-size: 2rem;
+}
+
+.banner_contato_info hr{
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.banner_contato_info h2{
+    margin-bottom: 10px;
+}
+
+.banner_contato_info p{
+    margin-top: 5px;
+    font-weight: 400;
+    font-size: 1.25rem;
+}
+
+/*----------------------------------------------------------------------------------------------------------------------------------*/
+
+.conteiners_contato{
+    margin-top: 50px;
+    display: flex;
+    justify-content: center;
+    flex-direction: row;
+    gap: 5%;
+}
+
+.conteiner_contato_mensagem{
+    border-radius: 10px;
+    background-color: rgb(231, 231, 231);
+    box-shadow: 0 0 10px 5px rgba(0, 0, 0, 0.20);
+    padding-top: 20px;
+    width: 45%;
+    padding-bottom: 20px;
+}
+
+.conteiner_contato_mensagem h3{
+    color: rgb(24, 110, 1);
+    font-family: 'Roboto', sans-serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+}
+
+.topico_contato_mensagem{
+    margin-left: 20px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+}
+
+.topico_contato_mensagem i{
+    font-size: 20px;
+    color: white;
+    border-radius: 100%;
+    width: 35px;
+    height: 35px;
+    background-color: rgb(24, 110, 1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.linha_contato_mensagem{
+    display: flex;
+    flex-direction: column;
+}
+
+.linha_contato_mensagem hr{
+    margin-top: 5px;
+    background-color: rgb(0, 0, 0);
+    height: 3px;
+    width: 100%;
+}
+
+.conteiner_contato_info{
+    border-radius: 10px;
+    color: white;
+    background-color: rgba(28, 64, 11);
+    box-shadow: 0 0 10px 5px rgba(0, 0, 0, 0.20);
+    padding-top: 20px;
+    width: 35%;  
+}
+
+.conteiner_contato_info h3{
+    color: rgb(255, 255, 255);
+    font-family: 'Roboto', sans-serif;
+    font-weight: 700;
+    font-size: 1.5rem;
+}
+
+.conteiner_contato_info h4{
+    color: rgb(255, 255, 255);
+    font-family: 'Roboto', sans-serif;
+    font-weight: 400;
+    font-size: 1.25rem;
+}
+
+.info_item{
+    margin-top: 20px;
+    margin-left: 10px;
+    color: rgb(255, 255, 255);
+    font-family: 'Roboto', sans-serif;
+    font-weight: 300;
+    font-size: 1rem;
+}
+
+.topico_contato_info{
+    margin-left: 20px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+}
+
+.topico_contato_info i{
+    font-size: 20px;
+    color: white;
+    border-radius: 100%;
+    width: 35px;
+    height: 35px;
+    background-color: rgb(24, 110, 1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.linha_contato_info{
+    display: flex;
+    flex-direction: column;
+}
+
+.linha_contato_info hr{
+    margin-top: 5px;
+    background-color: rgb(255, 255, 255);
+    height: 2px;
+    width: 100%;
+}
+
+.inputs_mensagem i{
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgb(24,110,1);
+    font-size: 18px;
+}
+
+.telefone{
+    width: 820px;
+}
+
+.input_telefone{
+    margin-top: 15px;
+    margin-left: 20px;
+    margin-right: 10px;
+}
+
+.input_mensagem{
+    margin-top: 15px;
+    margin-left: 20px;
+    margin-left: 20px;
+    margin-right: 10px;
+}
+
+.input_mensagem i {
+    position: absolute;
+    top: 22px;
+    left: 12px;
+    color: rgb(24, 110, 1);
+    font-size: 18px;
+}
+
+.input_nome_e_email{
+    margin-left: 20px;
+    margin-top: 30px;
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+}
+
+.botao_contato_mensagem{
+    background-color: rgb(24, 110, 1);
+    border-radius: 5px;
+    color: white;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 500;
+    font-size: 1rem;
+    border: none;
+    text-align: center;
+    height: 3.5vh;
+    width: 96.5%;
+    margin-left: 20px;
+    margin-top: 15px;
+}
+
+.botao_contato_mensagem:hover{
+    transition: 0.2s;
+    transform: translateY(-2px);
+    cursor: pointer;
+    background-color: rgba(24, 110, 1, 0.6);
+}
+
+/* ARRUMAR ÍCONES DENTRO DOS INPUTS (CHAT GPT) */
+
+.input_nome, .input_email, .input_telefone, .input_mensagem{
+    position: relative;
+}
+
+.nome{
+    height: 40px;
+    width: 395px;
+    padding-left: 40px;
+    box-sizing: border-box;
+}
+.email{
+    height: 40px;
+    width: 395px;
+    padding-left: 40px;
+    box-sizing: border-box;
+}
+
+.telefone{
+    width: 100%;
+    height: 40px;
+    padding-left: 40px;
+    box-sizing: border-box;
+}
+
+.mensagem{
+    height: 120px;
+    width: 100%;
+    padding: 12px 12px 12px 40px;
+    box-sizing: border-box;
+}
+
+.contato_infos{
+    margin-top: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    gap: 10px;
+}
+
+.contato_infos i{
+    margin-top: 20px;
+    margin-left: 20px;
+    font-size: 20px;
+    color: white;
+    border-radius: 100%;
+    width: 35px;
+    height: 35px;
+    background-color: rgb(24, 110, 1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.info_contato_item{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+/*------------------------------------------------------------------------------*/
+
+.logo{
+    width:250px;
+    margin-bottom:20px;
+}
+
+.inputs_login{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+}
+
+.inputs_login input{
+    width: 100%;
+    height: 40px;
+    border-radius: 10px;
+    padding: 5px;
+    border: none;
+    padding-left: 10px;
+}
+
+.voltar_login p{
+    margin-top: 10px;
+}
+
+.card_login p{
+    font-family: 'Roboto', sans-serif;
+    text-align: left;
+    font-size: 1rem;
+    color: white;
+    font-weight: 600;
+}
+.card_login p:hover{
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.botao_login{
+    background-color:rgba(28, 64, 11);
+    border-radius: 10px;
+    color: white;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 500;
+    font-size: 1.15rem;
+    border: none;
+    width: auto;
+    height: 4.5vh;
+    margin-top: 20px;
+    text-align: center;
+}
+
+.botao_login:hover{
+    transition: 0.2s;
+    transform: translateY(-2px);
+    cursor: pointer;
+    outline: 1.5px solid white;
+}
+
+#titulo_card_login{
+    color: rgb(255, 255, 255);
+    font-family: 'Roboto', sans-serif;
+}
+
+.senha-container{
+    position: relative;
+}
+
+.senha-container i{
+    font-size: 1.5rem;
+    color: black;
+}
+
+#olho{
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    font-size: 22px;
+}
+
+.area_login{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-top: 8%;
+}
+
+.area_login img{
+    width: 200px;
+    margin-bottom: 10px;
+}
+
+.card_login{
+    background-color: rgba(15, 71, 0, 0.901);
+    padding: 30px;
+    text-align: center;
+    border-radius: 5px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    border: 2px solid black;
+    width: 28%;
+}
+
+/*----------------------------------------------------------------------------------------*/
+
+.acesso_admin{
+    background-color: black;
+    border-radius: 100%;
+    width: 50px;
+    height: 50px;
+    position: absolute;
+    top: 45px;
+    right: 170px;
+    transition: 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.admin:hover{
+    opacity: 60%;
+    scale: 1.1
+}
+
+.menuAdmin {
+    text-align: center;
+    color: white;
+    width: 90%;
+    max-width: 900px;
+    margin: 40px auto;
+}
+
+.cardCadastro{
+    border-radius: 15px;
+    font-size: 20px;
+    padding: 15px;
+    background-color: rgba(15, 71, 0, 0.901);
+}
+
+/*----------------------------------------------------------------------------------------------------------------------------------*/
+/*----------------------------------------------------------------------------------------------------------------------------------*/
+/* PAINEL ADMIN */
+
+#conteudo{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 40px 5%;
+}
+
+.admin_topo{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    width: 100%;
+    margin-bottom: 35px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid rgb(24, 110, 1);
+}
+
+.admin_topo h1{
+    font-family: 'Roboto', sans-serif;
+    font-weight: 900;
+    font-size: 2rem;
+    color: rgb(23, 40, 11);
+}
+
+.admin_topo p{
+    font-family: 'Roboto', sans-serif;
+    font-weight: 400;
+    color: rgb(90, 90, 90);
+    margin-top: 5px;
+}
+
+.botao_sair{
+    background-color: black;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 500;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.botao_sair:hover{
+    background-color: rgb(24, 110, 1);
+    transform: translateY(-2px);
+}
+
+.grid_cadastros{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+    width: 100%;
+}
+
+.cardCadastro{
+    border-radius: 15px;
+    padding: 22px;
+    background: linear-gradient(160deg, rgba(15, 71, 0, 0.95), rgba(23, 40, 11, 0.95));
+    color: white;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.25);
+    transition: 0.2s;
+}
+
+.cardCadastro:hover{
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.cardCadastro h3{
+    font-family: 'Roboto', sans-serif;
+    font-weight: 700;
+    font-size: 1.3rem;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.cardCadastro p{
+    font-family: 'Roboto', sans-serif;
+    font-weight: 300;
+    font-size: 0.95rem;
+    margin-bottom: 6px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.cardCadastro p:last-of-type{
+    margin-bottom: 16px;
+}
+
+.cardCadastro button{
+    border: none;
+    border-radius: 8px;
+    padding: 8px 14px;
+    margin-right: 8px;
+    margin-top: 4px;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 500;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.cardCadastro button:first-of-type{
+    background-color: #8bc34a;
+    color: rgb(23, 40, 11);
+}
+
+.cardCadastro button:first-of-type:hover{
+    background-color: #a4d86a;
+    transform: translateY(-2px);
+}
+
+.cardCadastro button:last-of-type{
+    background-color: #c62828;
+    color: white;
+}
+
+.cardCadastro button:last-of-type:hover{
+    background-color: #e53935;
+    transform: translateY(-2px);
+}
+
+.cardCadastro hr{
+    display: none;
+}
+/*---------------------------------------------- Responsividade -------------------------------------------------*/
+@media (max-width: 300px) {
+    .logotipo_upi_header{
+        height: 45px;
+        width: auto;
+    }
+
+    .titulo_header{
+        font-size: 1rem;
+    }
+
+    nav a{
+        display: none;
+    }
+
+    .redes_sociais_header{
+        display: none;
+    }
+
+    .banner_galeria{
+        width: 100%;
+        height: 40vh;
+        min-height: 300px;
+    }
+
+    .banner_galeria_info hr{
+        width: 97%;
+    }
+
+    .filtros{
+        gap: 15px;
+        margin-top: 5px;
+        margin-bottom: 20px;
+        margin-left: 3%;
+        margin-right: 3%;
+    }
+
+    .filtros_acima{
+        margin-top: 20px;
+    }
+
+    .filtros_abaixo{
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    .filtros button{
+        background: none;
+        border-radius: 8px;
+        color: rgb(23, 40, 11);
+        font-family: 'Roboto', sans-serif;
+        font-weight: 500;
+        font-size: 0.75rem;
+        border: 1.75px solid rgb(23, 40, 11);
+        width: 30%;
+        height: 4vh;
+    }
+
+    .fotos_galeria{
+        margin-top: 10px;
+    }
+
+    #div_galeria{
+        grid-template-columns: repeat(1, 1fr);
+        gap: 0;
+    }
+
+    .footer_direitos{
+        margin-left: 5%;
+    }
+
+    .footer hr{
+        margin-left: 5%;
+        margin-right: 5%;
+        width: 90vw;
+    }
+
+    .footer_info{
+        flex-direction: column;
+    }
+
+    .footer_info h2{
+        font-size: 1.25rem;
+        margin-top: 15px;
+        margin-bottom: 5px;
+    }
+
+    .footer_info p{
+        font-size: 1rem;
+    }
+
+    .botao_header_menu{
+        display: block;
+        background: transparent;
+        border: none;
+        margin-top: 5px;
+    }
+    .menu_modal {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 60%;
+        height: 100vh;
+        background-color: white;;
+        z-index: 100;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        transition: right 0.4s ease;
+    }
+    .menu_modal.active {
+        right: 0;
+    }
+    .botao_fechar_menu {
+        position: absolute;
+        top: 5px;
+        right: 10px;
+        background: transparent;
+        border: none;
+    }
+    .botao_fechar_menu i{
+        color: black;
+        font-size: 2.5rem;
+    }
+    .menu_modal_links {
+        list-style: none;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+        position: fixed;
+        top: 60px;
+    }
+    .menu_modal_links a {
+        color: black;
+        text-decoration: none;
+        font-size: 25px;
+        font-family: 'Roboto', sans-serif;
+    }
+}
+
+@media (min-width: 301px) and (max-width: 600px) {
+    /*----------------------- Felipe ---------------------------*/
+    header{
+        height: 60px;
+    }
+
+    .titulo_header{
+        font-size: 1rem;
+    }
+
+    .logotipo_upi_header{
+        height: 45px;
+        width: auto;
+    }
+
+    nav a{
+        display: none;
+    }
+
+    .redes_sociais_header{
+        display: none;
+    }
+
+    .banner_galeria{
+        width: 100%;
+        height: 25vh;
+        min-height: 300px;
+    }
+
+    .banner_galeria_info hr{
+        width: 97%;
+    }
+
+    .filtros{
+        gap: 25px;
+        margin-top: 30px;
+        margin-bottom: 20px;
+    }
+
+    .filtros button{
+        font-size: 0.85rem;
+        width: 25%;
+        height: 4vh;
+    }
+
+    .fotos_galeria{
+        margin-top: 0;
+    }
+
+    .foto img{
+        min-height: 100%;
+    }
+
+    #div_galeria{
+        grid-template-columns: repeat(1, 1fr)
+    }
+
+    .botao_header_menu{
+        display: block;
+        background: transparent;
+        border: none;
+    }
+    .menu_modal {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 50%;
+        height: 100vh;
+        background-color: white;;
+        z-index: 100;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        transition: right 0.4s ease;
+    }
+    .menu_modal.active {
+        right: 0;
+    }
+    .botao_fechar_menu {
+        position: absolute;
+        top: 15px;
+        right: 20px;
+        background: transparent;
+        border: none;
+    }
+    .botao_fechar_menu i{
+        color: black;
+        font-size: 2.5rem;
+    }
+    .menu_modal_links {
+        list-style: none;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        text-align: left;
+        position: fixed;
+        top: 60px;
+        margin-left: 5%;
+    }
+    .menu_modal_links a {
+        color: black;
+        text-decoration: none;
+        font-size: 25px;
+        font-family: 'Roboto', sans-serif;
+    }
+
+
+
+
+
+    .menu_admin{
+        display: none;
+    }
+    .logotipo_upi_admin_header{
+        display: none;
+    }
+    .titulo_admin_header{
+        display: none;
+    }
+    .admin_header_info{
+        margin-right: 10px;
+        gap: 10px;
+    }
+    .admin_header_info p{
+        font-size: 0.75rem;
+    }
+
+    .admin_header_info i{
+        font-size: 1.25rem;
+    }
+    .admin_desenvolvimento{
+        margin: 0;
+        margin-top: 35%;
+        flex-direction: column;
+        font-size: 1rem;
+        gap: 0;
+    }
+
+    .admin_desenvolvimento i{
+        font-size: 2rem;
+    }
+
+    .admin_header{
+        margin-left: 10px;
+        display: flex;
+        flex-direction: row-reverse;
+        gap: 40px;
+    }
+    .admin_header_info{
+        flex-direction: column;
+        gap: 5px;
+    }
+    .conteudo_admin{
+        width: 98.5vw;
+    }
+    .mensagens{
+        margin-left: 0;
+        margin-inline: auto;
+        margin-top: 30px;
+        max-height: 70vh;
+        padding: 15px;
+        width: 80vw;
+    }
+    .card_mensagem{
+        word-break: break-all;
+    }
+    #listaMensagens{
+        grid-template-columns: repeat(1, 1fr)
+    }
+    .insercoes{
+        display: grid;
+        grid-template-columns: repeat(1, 1fr);
+    }
+    .insercoes button{
+        font-size: 1rem;
+        width: 90%;
+        margin-inline: auto;
+        margin-bottom: 20px;
+    }
+    /*----------------------- Felipe ---------------------------*/
+
+
+
+    /*---------------- João -----------------*/
+    .sobre_a_upi{
+        display: grid;
+        grid-template-columns: (1fr);
+    }
+    .sobre_a_upi img{
+        max-width: 90vw;
+        height: auto;
+    }
+    .botao_saibamais_sobre{
+        font-size: 1rem;
+        width: 100%;
+        height: 3.5vh;
+    }
+    .banner_info{
+        font-size: 1.5rem;
+        text-align: center;
+    }
+
+    .banner_info hr{
+        width: 90%;
+        margin-left: 5%;
+        margin-right: 5%;
+        margin-bottom: 10px;
+    }
+
+    .banner_info p{
+        font-size: 1rem;
+    }
+
+    .menu_banner{
+        display: flex;
+        justify-content: center;
+        margin-top: 2.5vh;
+        gap: 35px;
+    }
+
+    .menu_banner button{
+        width: 40%;
+    }
+    /*---------------- João -----------------*/
+
+
+
+    /*------------ Hugo -----------------*/
+    .conteiners_contato {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .banner_contato {
+        width: 100%;
+        height: 25vh;
+        min-height: 300px;
+    }
+
+    .banner_contato_info {
+        width: 90%;
+        font-size: 1.3rem;
+    }
+
+    .banner_contato_info p {
+        font-size: 1rem;
+    }
+
+    .conteiners_contato {
+        align-items: center;
+        gap: 30px;
+        margin-top: 30px;
+        padding: 0 15px;
+    }
+
+    .conteiner_contato_mensagem {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .conteiner_contato_info {
+        width: 100%;
+        min-width: 0;
+        padding-bottom: 15px;
+    }
+
+    .input_nome_e_email {
+        flex-direction: column;
+        gap: 15px;
+        margin-left: 5%;
+        margin-right: 5%;
+    }
+
+    .input_telefone, .input_mensagem{
+        margin-left: 5%;
+        margin-right: 5%;
+    }
+    .nome, .email, .telefone, .mensagem {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .botao_contato_mensagem{
+        width: 100%;
+        max-width: 90%;
+        margin-right: 15px;
+    }
+
+    .card_login {
+        width: 90%;
+        margin-top: 15%;
+        margin-left: 5%;
+        margin-right: 5%;
+        padding: 15px;
+        padding-bottom: 35px;
+    }
+    .voltar_login {
+        margin-left: auto;
+        margin-right: 0;
+    }
+    .div10 {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+    }
+    .left {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+    }
+    .logo {
+        width: 75%;
+        max-width: 250px;
+        height: auto;
+    }
+    .senha-container {
+        width: 100%;
+        max-width: 100%;
+        margin-top: 15px;
+    }
+    .senha-container input {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+    .botao_login {
+        width: 100%;
+        max-width: 100%;
+        font-size: 18px;
+    }
+    #formlogin{
+        margin: 0;
+        width: 100%;
+    }
+    #aha1 {
+        font-size: 1.5rem;
+        text-align: center;
+    }
+    #olho {
+        right: 20px;
+    }
+        
+    /*------------ Hugo -----------------*/
+
+
+    /*------------------- Caio -------------------*/
+    .card1_projetos, .card2_projetos {
+        width: 90%;
+        margin: 15px auto;
+        padding: 20px 0;
+        border-radius: 20px;
+        box-sizing: border-box;
+    }
+ 
+    .aha1, .aha2 {
+            font-size: 1.5rem;
+            margin: 0 0 25px;
+            text-align: center;
+        }
+ 
+    .card1_conteudo, .card2_conteudo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 0;
+            padding: 0 20px 25px;
+            gap: 20px;
+            box-sizing: border-box;
+        }
+    
+    .foto1, .foto2 {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-width: 100%;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+    
+    .p1, .p2 {
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            font-size: 16px;
+            line-height: 1.6;
+            text-align: justify;
+            box-sizing: border-box;
+        }
+    
+    
+    .p1 br, .p2 br {
+            display: none;
+        }
+    
+    .botao1, .botao2 {
+            display: block;
+            margin: 10px auto 20px;
+            padding: 12px 25px;
+            font-size: 16px;
+            width: auto;
+            max-width: 90%;
+            box-sizing: border-box;
+        }
+    /*------------------- Caio -------------------*/
+    .footer_direitos{
+        margin: 0;
+        margin-top: 5px;
+        text-align: center;
+    }
+    
+    .footer hr{
+        margin-left: 5%;
+        margin-right: 5%;
+        width: 90vw;
+    }
+
+    .footer_info{
+        flex-direction: column;
+    }
+
+    .footer_info h2{
+        font-size: 1.25rem;
+        margin-top: 15px;
+        margin-bottom: 5px;
+    }
+
+    .footer_info p{
+        font-size: 1rem;
+    }
+}
+
+@media (min-width: 601px) and (max-width: 1024px) {
+    *{
+        border: 1.5px solid red;
+    }
+    nav a{
+        display: none;
+    }
+
+    .filtros button{
+        font-size: 1rem;
+        width: 25%;
+    }
+
+    #div_galeria{
+        grid-template-columns: repeat(2, 2fr);
+        gap: 0;
+    }
+
+    .titulo_admin_header{
+        font-size: 1.25rem;
+    }
+
+    .logotipo_upi_admin_header{
+        height: 55px;
+        width: auto;
+    }
+
+    .admin_header_info{
+        gap: 10px;
+    }
+    .admin_header{
+        margin-right: 15px;
+    }
+    .admin_header_info p{
+        font-size: 1rem;
+    }
+
+    .admin_header_info i{
+        font-size: 1.25rem;
+    }
+    .titulo_admin{
+        margin-top: 25px;
+        margin-left: 40px;
+        width: auto;
+    }
+    .titulo_admin h1{
+        font-size: 2rem;
+    }
+
+    .titulo_admin p{
+        font-size: 1rem;
+    }
+    .admin_desenvolvimento{
+        margin: 0;
+        margin-top: 35%;
+        flex-direction: column;
+        font-size: 1.25rem;
+        gap: 0;
+        width: auto;
+    }
+
+    .admin_desenvolvimento i{
+        font-size: 2.5rem;
+    }
+
+    .menu_admin{
+        width: auto;
+        flex: 0 0 25vw;
+    }
+    .conteudo_admin{
+        width: 74.5vw;
+    }
+    .mensagens{
+        margin-left: 5%;
+        margin-right: 5%;
+        width: auto;
+    }
+    .card_mensagem{
+        word-break: break-all;
+    }
+    #listaMensagens{
+        grid-template-columns: repeat(1, 1fr)
+    }
+    .insercoes{
+        display: grid;
+        grid-template-columns: repeat(1, 1fr);
+    }
+    .insercoes button{
+        font-size: 1rem;
+        width: 90%;
+        margin-inline: auto;
+        margin-bottom: 20px;
+    }
+
+    /*----------------joaoo-----------------*/
+    .sobre_a_upi{
+        display: grid;
+        grid-template-columns: (1fr);
+    }
+    .sobre_a_upi img{
+        max-width: 90vw;
+        height: auto;
+    }
+    .botao_saibamais_sobre{
+        font-size: 1rem;
+        width: 100%;
+        height: 3.5vh;
+    }
+    /*----------------joaoo-----------------*/
+
+    .footer_direitos{
+        margin-left: 5%;
+    }
+
+    .footer hr{
+        margin-left: 5%;
+        margin-right: 5%;
+        width: 90vw;
+    }
+
+    .footer_info{
+        margin-left: 1%;
+        margin-right: 1%;
+    }
+
+    .footer_info h2{
+        font-size: 1.5rem;
+    }
+
+    .footer_info p{
+        font-size: 1rem;
+    }
+
+    .banner_galeria_info hr{
+        width: 100%;
+        margin-right: 10%;
+    }
+
+
+    /*---------------------- Caio -------------------*/
+
+    .card1_projetos, .card2_projetos {
+        width: 94%;
+        margin: 20px auto;
+        padding: 25px 0;
+        border-radius: 20px;
+        box-sizing: border-box;
+    }
+    .aha1, .aha2 {
+            font-size: 1.8rem;
+            margin: 0 0 30px;
+            text-align: center;
+        }
+    
+    
+    .card1_conteudo, .card2_conteudo {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+            margin: 0;
+            padding: 0 30px 40px;
+            box-sizing: border-box;
+        }
+    
+    
+    .foto1, .foto2 {
+            display: block;
+            width: 48%;
+            height: auto;
+            max-width: 100%;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+    
+    .p1, .p2 {
+            width: 48%;
+            margin: 0;
+            padding: 0;
+            font-size: 19px;
+            line-height: 1.5;
+            text-align: justify;
+            box-sizing: border-box;
+        }
+    
+    .p1 br, .p2 br {
+            display: none;
+        }
+    
+    .botao1, .botao2 {
+            display: block;
+            margin: 10px auto 20px;
+            padding: 13px 28px;
+            font-size: 19px;
+            width: auto;
+            box-sizing: border-box;
+        }
+
+    /*-------------------------- Caio ---------------------*/
+
+    /*------------ Hugo -----------------*/
+    .conteiners_contato {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .banner_contato {
+        width: 100%;
+        height: 25vh;
+        min-height: 300px;
+    }
+
+    .banner_contato_info {
+        width: 90%;
+        font-size: 1.3rem;
+    }
+
+    .banner_contato_info p {
+        font-size: 1rem;
+    }
+
+    .conteiners_contato {
+        align-items: center;
+        gap: 30px;
+        margin-top: 30px;
+        padding: 0 15px;
+    }
+
+    .conteiner_contato_mensagem {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .conteiner_contato_info {
+        width: 100%;
+        min-width: 0;
+        padding-bottom: 15px;
+    }
+
+    .input_nome_e_email {
+        flex-direction: column;
+        gap: 15px;
+        margin-left: 5%;
+        margin-right: 5%;
+    }
+
+    .input_telefone, .input_mensagem{
+        margin-left: 5%;
+        margin-right: 5%;
+    }
+    .nome, .email, .telefone, .mensagem {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .botao_contato_mensagem{
+        margin-left: 5%;
+        margin-right: 5%;
+        width: 90%;
+        margin-inline: center;
+    }
+
+    .senha-container {
+        width: 100%;
+        max-width: 100%;
+        margin-top: 15px;
+    }
+    .senha-container input {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+    .botao_login {
+        width: 100%;
+        max-width: 100%;
+        font-size: 18px;
+    }
+    #formlogin{
+        margin: 0;
+        width: 100%;
+    }
+
+    .card_login {
+        width: 90%;
+        margin-top: 15%;
+        margin-left: 5%;
+        margin-right: 5%;
+        padding: 15px;
+        padding-bottom: 35px;
+    }
+    /*------------ Hugo -----------------*/
+}
+
+
+@media (min-width: 1025px) {
+
+    .filtros{
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        gap: 25px;
+        margin-top: 30px;
+        margin-left: 5%;
+        margin-right: 5%;
+    }
+
+    .filtros_acima{
+        display: contents;
+        justify-content: center;
+        gap: 15px;
+        margin-top: 30px;
+        margin-left: 5%;
+        margin-right: 5%;
+    }
+
+    .filtros_abaixo{
+        display: contents;
+        justify-content: center;
+        gap: 15px;
+        margin-top: 20px;
+        margin-left: 5%;
+        margin-right: 5%;
+    }
+}
+
+/*-------------------------------------------- MODO ESCURO (HUGO) --------------------------------------------*/
+
+body.modo-escuro {
+    background-color: rgb(30, 29, 29);
+    color: #fff;
+}
+
+body.modo-escuro header, body.modo-escuro .formulario, body.modo-escuro .conteiner_contato_mensagem, body.modo-escuro .card_login{
+    background-color: rgb(30, 29, 29);
+    color: #fff;
+}
+
+body.modo-escuro .footer, body.modo-escuro .menu_admin{
+    background-color: rgb(30, 25, 29);
+    color: #fff;
+}
+
+body.modo-escuro .conteiner_contato_info, body.modo-escuro .topico_contato_info, body.modo-escuro .fotos_galeria, body.modo-escuro .cardCadastro {
+    background: #111;
+    color: #fff;
+}
+
+body.modo-escuro a, body.modo-escuro h1, body.modo-escuro h2, body.modo-escuro h3, body.modo-escuro h4, body.modo-escuro h5, body.modo-escuro h6, body.modo-escuro p, body.modo-escuro address, body.modo-escuro .titulo, body.modo-escuro .titulo h2, body.modo-escuro .aha1, body.modo-escuro .aha2, body.modo-escuro .info_sobre_a_upi h3 body.modo-escuro .info_sobre_a_upi h2, body.modo-escuro .info_sobre_a_upi p, body.modo-escuro .admin_topo h1, body.modo-escuro .admin_topo p, body.modo-escuro .admin_header_info i {
+    color: #fff;
+}
+
+body.modo-escuro header, body.modo-escuro .admin_topo, body.modo-escuro .opcao_header_ativo {
+    border-color: #fff;
+}
+
+body.modo-escuro .opcao_header::after, body.modo-escuro .info_sobre_a_upi hr, body.modo-escuro .linha_contato_mensagem hr, body.modo-escuro .footer hr {
+    background-color: #fff;
+}
+
+body.modo-escuro .opcao_header:hover, body.modo-escuro .opcao_header_ativo, body.modo-escuro .filtros button, body.modo-escuro .inputs_mensagem strong {
+    color: #fff;
+}
+
+body.modo-escuro .filtros button, body.modo-escuro .botao_cadastrar_banner {
+    border-color: #fff;
+    color: #fff;
+}
+
+body.modo-escuro .formulario input, body.modo-escuro .inputs_mensagem input, body.modo-escuro .inputs_mensagem textarea, body.modo-escuro .senha-container input {
+    background-color: rgb(30, 29, 29);
+    color: #fff;
+    border: 1px solid #fff;
+}
+
+body.modo-escuro input::placeholder, body.modo-escuro textarea::placeholder {
+    color: #ccc;
+}
+
+body.modo-escuro .footer i, body.modo-escuro .topico_contato_mensagem strong, body.modo-escuro .topico_contato_info strong, body.modo-escuro .contato_infos strong, body.modo-escuro .topico_contato_mensagem i, body.modo-escuro .topico_contato_info i, body.modo-escuro .info_contato_item i {
+    background-color: #fff;
+    color: rgb(30, 29, 29);
+}
+
+body.modo-escuro .inputs_mensagem i, body.modo-escuro .senha-container i{
+    color: #fff;
+}
+
+body.modo-escuro .botao_conhecer_banner, body.modo-escuro .botao_saibamais_sobre, body.modo-escuro .botaocadastro, body.modo-escuro .botao_login, body.modo-escuro .botao1, body.modo-escuro .botao2, body.modo-escuro .cardCadastro button:first-of-type, body.modo-escuro .botao_contato_mensagem {
+    background: #fff;
+    color: rgb(30, 29, 29);
+    border-color: #fff;
+}
+
+body.modo-escuro .botao_conhecer_banner:hover, body.modo-escuro .botao_saibamais_sobre:hover, body.modo-escuro .botaocadastro:hover, body.modo-escuro .botao_login:hover, body.modo-escuro .botao1:hover, body.modo-escuro .botao2:hover, body.modo-escuro .filtros button:hover, body.modo-escuro .botao_contato_mensage:hover{
+    background: rgb(30, 29, 29);
+    color: #fff;
+    border-color: #fff;
+}
+
+body.modo-escuro .insercoes button{
+    background: none;
+    color: #fff;
+    outline: 2px solid #fff;
+}
+body.modo-escuro .insercoes i{
+    color: #fff
+}
+body.modo-escuro .insercoes button:hover{
+    background: #fff;
+    color: rgb(30, 29, 29);
+    outline: 2px solid rgb(30, 29, 29);
+}
+body.modo-escuro .insercoes button:hover {
+    background: #fff;
+    color: rgb(30, 29, 29);
+    outline: 2px solid rgb(30, 29, 29);
+}
+body.modo-escuro .insercoes button:hover i {
+    color: rgb(30, 29, 29);
+}
+
+body.modo-escuro .botao_header_sair{
+    color: #fff;
+}
+
+body.modo-escuro .botao_sair {
+    background-color: #fff;
+    color: rgb(30, 29, 29);
+}
+
+body.modo-escuro .botao_sair:hover, body.modo-escuro .inputs_login input{
+    background-color: rgb(30, 29, 29);
+    color: #fff;
+    border: 1px solid #fff;
+}
+
+body.modo-escuro .botao_saibamais_sobre{
+    transition: 0.2s;
+    border: none;
+}
+
+body.modo-escuro .botao_saibamais_sobre:hover{
+    border: 1.5px solid white;
+    transition: 0.2s;
+}
+
+body.modo-escuro .botaocadastro{
+    transition: 0.2s;
+    border: none;
+}
+
+body.modo-escuro .botaocadastro:hover{
+    border: 2px solid white;
+    transition: 0.2s;
+}
+
+body.modo-escuro .botao_conhecer_banner{
+    transition: 0.2s;
+    border: none;
+}
+
+body.modo-escuro .botao_conhecer_banner:hover{
+    border: 1.5px solid white;
+    transition: 0.2s;
+}
+
+body.modo-escuro .overlay_galeria, .overlay_contato{
+    background: linear-gradient(
+    to right,
+        rgba(5, 10, 5, 1),
+        rgba(10, 20, 10, 0.9),
+        rgba(10, 20, 10, 0.8),
+        rgba(10, 20, 10, 0.7)
+    );
+}
+
+body.modo-escuro .conteiner_contato_info, body.modo-escuro .conteiner_contato_mensagem{
+    border: 2px solid #fff;
+}
+
+body.modo-escuro .menu_modal{
+    background-color: black;
+    color: white;
+}
+
+body.modo-escuro .botao_fechar_menu i{
+    color: white;
+    background-color: black;
+}
+
+body.modo-escuro .botao_header_menu{
+    background: transparent;
+    border: none;
+}
+
+body.modo-escuro .botao_header_menu i{
+    color: white;
+}
+
+
+body.modo-escuro #but12{
+    color: black;
+}
+
+body.modo-escuro #but12:hover{
+    color: white;
+    border: 2px solid #fff;
+}
+
+body.modo-escuro #item_menu_admin_ativo, body.modo-escuro .item_menu_admin:hover{
+    outline: 2px solid #fff;
+    border-bottom: none;
+    background: none;
+}
+
+body.modo-escuro .resp_insercoes{
+    background-color: rgb(30, 29, 29);
+    border-bottom: 2px solid #fff;
+}
+
+body.modo-escuro .mensagens{
+    background-color: rgb(30, 29, 29);
+    outline: 2px solid #fff;
+}
+body.modo-escuro .card_mensagem{
+    background: none;
+    outline: 2px solid #fff;
+}
+
+body.modo-escuro .filtros button:hover{
+    background-color: rgba(255, 255, 255, 0.5)
+}

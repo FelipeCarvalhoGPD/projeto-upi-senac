@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/aos.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&display=swap" rel="stylesheet">
+    <title>Início</title>
+</head>
+<body class="body_admin">
+    <header>
+        <img class="logotipo_upi_admin_header" src="ícones/logotipo_UPI.png" alt="logotipo_upi">
+        <h1 class="titulo_admin_header">Unidade de Preparação<br>Militar de Itajubá</h1>
+        <div class="admin_header">
+            <div class="admin_header_info">
+                <h2><i class="fa-solid fa-screwdriver-wrench"></i><p>Painel Administrativo</p></h2>
+                <h2><i class="fa-solid fa-circle-user"></i><p>Administrador</p></h2>
+            </div>
+            <button type="button" id="botao_header_sair" class="botao_header_sair"><i class="fa-solid fa-right-from-bracket"></i><p>Sair</p></button>
+        </div>
+        <button id="botao_header_menu" class="botao_header_menu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="menu_modal" id="menu_modal">
+            <button class="botao_fechar_menu" id="botao_fechar_menu">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <ul class="menu_modal_links">
+                <li><a href="admin.html">Visão Geral</a></li>
+                <li><a href="admin_mensagens.html">Mensagens</a></li>
+                <li><a href="admin_consultas.html">Consultas</a></li>
+                <li><a href="admin_galeria.html">Galeria de Imagens</a></li>
+                <button class="botao_header" id="modo-escuro" onclick="alternarModo()"><i class="fa-solid fa-moon"></i></button>
+            </ul>
+        </div>
+    </header>
+    <div class="layout_admin">
+        <section class="menu_admin">
+            <button data-href="admin.html" class="item_menu_admin">
+                <i class="fa-solid fa-house"></i><p>Visão Geral</p>
+            </button>
+            <button data-href="admin_mensagens.html" class="item_menu_admin">
+                <i class="fa-solid fa-comments"></i><p>Mensagens</p>
+            </button>
+            <button data-href="admin_consultas.html" class="item_menu_admin_ativo" id="item_menu_admin_ativo">
+                <i class="fa-solid fa-database"></i><p>Consultas</p>
+            </button>
+            <button data-href="admin_galeria.html" class="item_menu_admin">
+                <i class="fa-solid fa-images"></i><p>Galeria de Imagens</p>
+            </button>
+        </section>
+        <main>
+            <section class="conteudo_admin">
+                <section class="titulo_admin">
+                    <h1>Gerenciamento de Consultas</h1>
+                    <p>Visualize e gerencie as consultas realizadas pelo site da UPI.</p>
+                </section>
+                <div class="insercoes">
+                    <button id="botaoTodas"><i class="fa-solid fa-list-ol"></i>Todas<i class="fa-solid fa-angle-right"></i></button>
+                    <button id="botaoAlfabetica"><i class="fa-solid fa-arrow-down-a-z"></i>Ordem Alfabética (A-Z)<i class="fa-solid fa-angle-right"></i></button>
+                    <button id="botaoDesalfabetica"><i class="fa-solid fa-arrow-down-z-a"></i>Ordem Alfabética (Z-A)<i class="fa-solid fa-angle-right"></i></button>
+                    <button id="botaoCronologica"><i class="fa-solid fa-clock-rotate-left"></i>Mais antigas primeiro<i class="fa-solid fa-angle-right"></i></button>
+                    <button id="botaoCronologicaInversa"><i class="fa-regular fa-clock"></i>Mais recentes primeiro<i class="fa-solid fa-angle-right"></i></button>
+                </div>
+                <div id="exibirInsercoes"></div>
+            </section>
+        </main>
+    </div>
+    <script src="js/AOS.js" defer></script>
+    <script src="js/admin.js" defer></script>
+    <script src="js/script.js" defer></script>
+</body>
+</html> 

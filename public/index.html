@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/aos.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&display=swap" rel="stylesheet">
+    <title>Início</title>
+</head>
+<body>
+    <header>
+        <a href="index.html"><img class="logotipo_upi_header" src="ícones/logotipo_UPI.png" alt="logotipo_upi"></a>
+        <h1 class="titulo_header">Unidade de Preparação<br>Militar de Itajubá</h1>
+        <nav class="menu_header">
+            <a class="opcao_header_ativo" href="index.html">Início</a>
+            <a class="opcao_header" href="galeria.html">Galeria</a>
+            <a class="opcao_header" href="projetos.html">Projetos</a>   
+            <a class="opcao_header" href="contato.html">Contato</a>
+            <a class="opcao_header" href="cadastro.html">Cadastro</a>
+        </nav>
+        <div class="redes_sociais_header">
+            <a href="https://www.instagram.com/upi01oficial/" target="_blank"><button class="botao_header"><i class="fa-brands fa-instagram" style="color: rgb(255, 255, 255);"></i></button></a>
+            <a href="https://www.facebook.com/escolamilitaritajuba?locale=pt_BR" target="_blank"><button class="botao_header"><i class="fa-brands fa-facebook-f" style="color: rgb(255, 255, 255);"></i></button></a>
+            <button class="botao_header" id="modo-escuro"><i class="fa-solid fa-moon"></i></button>
+        </div>
+        <button id="botao_header_menu" class="botao_header_menu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="menu_modal" id="menu_modal">
+            <button class="botao_fechar_menu" id="botao_fechar_menu">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <ul class="menu_modal_links">
+                <li><a href="index.html">Início</a></li>
+                <li><a href="galeria.html">Galeria</a></li>
+                <li><a href="projetos.html">Projetos</a></li>
+                <li><a href="contato.html">Contato</a></li>
+                <li><a href="cadastro.html">Cadastro</a></li>
+                <button class="botao_header" id="modo-escuro" onclick="alternarModo()"><i class="fa-solid fa-moon"></i></button>
+            </ul>
+        </div>
+    </header>
+    <section class="carrossel">
+        <img id="imagem" class="banner" src="fotos/imagem_teste_proporcao1.jpg">
+        <div class="overlay_inicio"></div>
+            <div class="banner_info">
+                <h2>Formando Disciplina,<br>Liderança e Cidadania</h2>
+                <hr id="hr-banner_info">
+                <p>Há anos formando jovens preparados para os desafios do futuro<br> por meio de valores, dedicação e compromisso com a excelência.</p>
+                <div class="menu_banner">
+                    <button onclick="window.location.href='#sobre_a_upi'" class="botao_conhecer_banner">Conhecer a UPI</button>
+                    <button onclick="window.location.href='cadastro.html'" class="botao_cadastrar_banner">Fazer Cadastro</button>
+                </div>
+            </div>
+    </section>
+    <main>
+    <section id="sobre_a_upi" class="sobre_a_upi">
+        <div>
+            <img id="imagem-sobreUpi" src="fotos/imagem_teste_sobre.jpg" alt="Colégio Anglo">
+        </div>
+        <div class="info_sobre_a_upi">
+            <h3>Sobre a UPI</h3>
+            <h2>Excelência na formação<br>de jovens cidadãos</h2>
+            <hr id="hr-info_sobre_a_upi">
+            <p>A Unidade de Preparação Militar de Itajubá (UPI) é uma instituição comprometida com a formação integral de seus alunos, promovendo valores como disciplina, respeito, responsabilidade e cidadania. Por meio de uma proposta educacional diferenciada, a UPI busca desenvolver não apenas o conhecimento acadêmico, mas também habilidades essenciais para a vida em sociedade.
+            <br>
+            </p>
+
+
+            <button onclick="abrirModal('meuModal')" class="botao_saibamais_sobre" id="saibaMaisSobre">Saiba mais</button>
+            <div id="meuModal" style="display: none;">
+                <div>
+                    <h2>Conheça a UPI: Educação, disciplina e preparação para o futuro</h2>
+                    <p>A gente sabe que escolher a melhor escola para os nossos filhos é uma das decisões mais marcantes na vida de qualquer família. Afinal, estamos falando do futuro de quem mais amamos. É exatamente por isso que, aqui na Unidade de Preparação Militar de Itajubá (UPI), fazemos questão de caminhar lado a lado com cada aluno, acreditando de verdade no potencial que eles têm.</p>
+                    <p>Para nós, educar vai muito além da sala de aula e das matérias do livro. Nosso foco diário é criar um ambiente onde o aprendizado ande junto com a ética, a empatia e o respeito ao próximo.</p>
+                    <h3>O que nos move todos os dias:</h3>
+                    <ul>
+                        <li><h3>Acolhimento com disciplina:</h3> Acreditamos que a disciplina de verdade não é fruto de cobrança excessiva, mas sim do exemplo, do companheirismo e da confiança que cada jovem desenvolve em si mesmo.</li>
+                        <li><h3>Preparo para a vida real:</h3> Queremos nossos alunos prontos para conquistar seus objetivos — seja passando num concurso concorrido ou fazendo boas escolhas no dia a dia.</li>
+                        <li><h3>Formação de pessoas do bem:</h3> Incentivamos o trabalho em equipe, a cidadania e o respeito. O nosso orgulho é ver esses jovens se tornando líderes conscientes.</li>
+                        <li><h3>Cuidado com o corpo e a mente:</h3> Estudo de qualidade exige equilíbrio. Por isso, incentivamos hábitos saudáveis, atividades físicas e o cuidado com a saúde mental dos nossos estudantes.</li>
+                    </ul>
+                    <h3>Família e escola caminhando juntas</h3>
+                    <p>Acreditamos que a educação só funciona de verdade quando a família e a escola falam a mesma língua. Na UPI, nossa porta está sempre aberta para ouvir, conversar e apoiar vocês em cada etapa dessa jornada.</p>
+                    <h3>Que tal vir tomar um café com a gente?</h3>
+                    <p>Queremos muito te conhecer! Venha fazer uma visita, bater um papo sem compromisso e ver de perto como funciona o nosso dia a dia.</p>
+                    <p>
+                        📍 <h3>Onde estamos:</h3> Rua Dr. Xavier Lisboa, 348 – Itajubá / MG<br>
+                        📞 <h3>Telefone / WhatsApp:</h3> (35) 3621-3713<br>
+                        📸 <h3>Acompanhe nosso dia a dia no Instagram:</h3> @upi01oficial
+                    </p>
+                    <button class="botao_saibamais_sobre" id="fecharMeuModal" onclick="fecharModal('meuModal')">Fechar</button>
+                </div>
+            </div>
+
+            
+        </div>
+    </section>
+    </main>
+    <footer class="footer">
+        <div class="footer_info">
+            <div class="footer_contato">
+                <h2 class="footer_topico">Contato</h2>
+                <div class="footer_contato_item">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <p>R. Dr. Xavier Lisboa, 348</p>
+                </div>
+                <div class="footer_contato_item">
+                    <i class="fa-solid fa-envelope"></i>
+                    <p>upiitajuba@gmail.com</p>
+                </div>
+                <div class="footer_contato_item">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <p>+55 (35) 98857-9612</p>
+                </div>
+                <div class="footer_contato_item">
+                    <i class="fa-solid fa-phone"></i>
+                    <p>+55 (35) 98857-9612</p>
+                </div>
+            </div>
+            <div class="footer_links">
+                <h2 class="footer_topico">Links</h2>
+                <a href="index.html">Início</a>
+                <a href="galeria.html">Galeria</a>
+                <a href="projetos.html">Projetos</a>   
+                <a href="contato.html">Contato</a>
+                <a href="cadastro.html">Cadastro</a>
+            </div>
+            <div class="footer_redessociais">
+                <h2 class="footer_topico">Redes Sociais</h2>
+                <div class="footer_redesocial_item">
+                    <i class="fa-brands fa-instagram"></i>
+                    <a href="https://www.instagram.com/upi01oficial/" target="_blank">upi01oficial</a>
+                </div>
+                <div class="footer_redesocial_item">
+                    <i class="fa-brands fa-facebook"></i>
+                    <a href="https://www.facebook.com/escolamilitaritajuba?locale=pt_BR" target="_blank">escolamilitaritajuba</a>
+                </div>
+            </div>
+        </div>
+        <hr>
+        <p class="footer_direitos">&copy; 2026 UPI - Todos os direitos reservados</p>
+    </footer>
+    <script src="js/AOS.js" defer></script>
+    <script src="js/script.js" defer></script>
+</body>
+</html> 

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/aos.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&display=swap" rel="stylesheet">
+    <title>Login</title>
+</head>
+<body>
+    <section class="area_login">
+        <img src="ícones/logotipo_UPI.png">
+        <section class="card_login">
+            <form id="formlogin">
+                <h1 id="titulo_card_login">Acesso de Administrador:</h1><br>
+                <div class="inputs_login">
+                <input id="email" maxlength="100" type="email" placeholder="exemplo@gmail" required><br>
+                    <div class="senha-container">
+                        <input type="text" id="senha" maxlength="25" placeholder="Digite sua senha" required>
+                        <span id="olho"><i class="fa-regular fa-eye"></i></i></span>
+                    </div>
+                    <button type="submit" id="but12" class="botao_login">Acessar Área Administrativa</button>
+                </div>
+            </form>
+            <a class="voltar_login" href="cadastro.html"><p>&#8592; Voltar ao site</p></a>
+        </section>
+    </section>
+    <script src="js/AOS.js" defer></script>
+    <script src="js/script.js" defer></script>
+    <script src="js/login.js" defer></script>
+</body>
+</html>

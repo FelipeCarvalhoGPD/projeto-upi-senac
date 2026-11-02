@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/aos.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <title>Projetos</title>
+</head>
+<body>
+    <header>
+        <a href="index.html"><img class="logotipo_upi_header" src="ícones/logotipo_UPI.png" alt="logotipo_upi"></a>
+        <h1 class="titulo_header">Unidade de Preparação<br>Militar de Itajubá</h1>
+        <nav class="menu_header">
+            <a class="opcao_header" href="index.html">Início</a>
+            <a class="opcao_header" href="galeria.html">Galeria</a>
+            <a class="opcao_header_ativo" href="projetos.html">Projetos</a>   
+            <a class="opcao_header" href="contato.html">Contato</a>
+            <a class="opcao_header" href="cadastro.html">Cadastro</a>
+        </nav>
+        <div class="redes_sociais_header">
+            <a href="https://www.instagram.com/upi01oficial/" target="_blank"><button class="botao_header"><i class="fa-brands fa-instagram" style="color: rgb(255, 255, 255);"></i></button></a>
+            <a href="https://www.facebook.com/escolamilitaritajuba?locale=pt_BR" target="_blank"><button class="botao_header"><i class="fa-brands fa-facebook-f" style="color: rgb(255, 255, 255);"></i></button></a>
+            <button class="botao_header" id="modo-escuro"><i class="fa-solid fa-moon"></i></button>
+        </div>
+        <button id="botao_header_menu" class="botao_header_menu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="menu_modal" id="menu_modal">
+            <button class="botao_fechar_menu" id="botao_fechar_menu">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <ul class="menu_modal_links">
+                <li><a href="index.html">Início</a></li>
+                <li><a href="galeria.html">Galeria</a></li>
+                <li><a href="projetos.html">Projetos</a></li>
+                <li><a href="contato.html">Contato</a></li>
+                <li><a href="cadastro.html">Cadastro</a></li>
+                <button class="botao_header" id="modo-escuro" onclick="alternarModo()"><i class="fa-solid fa-moon"></i></button>
+            </ul>
+        </div>
+    </header>
+    <section class="banner_contato" data-aos="fade-down">
+        <img id="imagem" class="banner" src="fotos/imagem_teste_proporcao2.jpg">
+        <div class="overlay_contato"></div>
+            <div class="banner_contato_info">
+                <h2 class="text-4xl font-bold">Nossos projetos</h2>
+                <hr>
+                <p>A UPI desenvolve projetos voltados à formação de jovens, unindo disciplina, valores,<br> trabalho em equipe e desenvolvimento pessoal por meio dos programas Mirim e Pré-Militar.
+            </div>
+    </section>
+    <section class="card1_projetos">
+        <br>
+        <br>
+        <h1 class="aha1 text-3xl font-bold">Projeto Mirins</h1>  
+        <div class="card1_conteudo">
+            <img class="foto2 rounded-lg shadow-lg" src="fotos/projetos_mirins.jpg" alt="mirins" width="650px" height="450px">
+            <p class="p1">Os projetos mirins são iniciativas que ajudam crianças <br> e adolescentes a desenvolver habilidades, <br>
+                aprender novos conhecimentos e fortalecer valores como respeito, <br> responsabilidade e trabalho em equipe. <br>
+                Além de promoverem educação, esporte, cultura e lazer, <br>
+                esses projetos contribuem para a formação de cidadãos
+                <br> mais conscientes e preparados para o futuro. <br> </p>     
+        </div>
+        <button id="saibaMais1" onclick="saibaMais1()" class="botao1 bg-green-600 text-white px-6 py-3 hover:bg-green-700 transition duration-300">Saiba Mais</button>
+    </section>
+<br>
+<br>     
+    <section class="card2_projetos" data-aos="fade-right">
+        <br>
+        <br>
+        <h1 class="aha2 text-3xl font-bold">Projeto Pré-Militar</h1>
+        <div class="card2_conteudo">
+            <img class="foto1 rounded-lg shadow-lg" src="fotos/projetos_militar.jpg" alt="militar" width="550px" height="350px">
+            <p class="p2">O projeto pré-militar prepara jovens para concursos
+                <br> e carreiras militares, desenvolvendo disciplina
+                , <br> responsabilidade, liderança e condicionamento físico.
+                Além dos <br> estudos, incentiva valores como respeito, dedicação
+                <br> e trabalho em equipe, contribuindo para a formação <br> pessoal
+                e profissional dos participantes.</p>
+        </div>
+        <button id="saibaMais2" onclick="saibaMais2()" class="botao2 bg-green-600 text-white px-6 py-3 hover:bg-green-700 transition duration-300">Saiba Mais</button>
+    </section>
+    <footer class="footer">
+        <div class="footer_info">
+            <div class="footer_contato">
+                <h2 class="footer_topico">Contato</h2>
+                <div class="footer_contato_item">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <p>R. Dr. Xavier Lisboa, 348</p>
+                </div>
+                <div class="footer_contato_item">
+                    <i class="fa-solid fa-envelope"></i>
+                    <p>upiitajuba@gmail.com</p>
+                </div>
+                <div class="footer_contato_item">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <p>+55 (35) 98857-9612</p>
+                </div>
+                <div class="footer_contato_item">
+                    <i class="fa-solid fa-phone"></i>
+                    <p>+55 (35) 98857-9612</p>
+                </div>
+            </div>
+            <div class="footer_links">
+                <h2 class="footer_topico">Links</h2>
+                <a href="index.html">Início</a>
+                <a href="galeria.html">Galeria</a>
+                <a href="projetos.html">Projetos</a>   
+                <a href="contato.html">Contato</a>
+                <a href="cadastro.html">Cadastro</a>
+            </div>
+            <div class="footer_redessociais">
+                <h2 class="footer_topico">Redes Sociais</h2>
+                <div class="footer_redesocial_item">
+                    <i class="fa-brands fa-instagram"></i>
+                    <a href="https://www.instagram.com/upi01oficial/" target="_blank">upi01oficial</a>
+                </div>
+                <div class="footer_redesocial_item">
+                    <i class="fa-brands fa-facebook"></i>
+                    <a href="https://www.facebook.com/escolamilitaritajuba?locale=pt_BR" target="_blank">escolamilitaritajuba</a>
+                </div>
+            </div>
+        </div>
+        <hr>
+        <p class="footer_direitos">&copy; 2026 UPI - Todos os direitos reservados</p>
+    </footer>
+    <script src="js/AOS.js" defer></script>
+    <script src="js/script.js" defer></script>
+</body>
+</html>
