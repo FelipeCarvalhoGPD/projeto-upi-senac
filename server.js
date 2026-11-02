@@ -258,7 +258,7 @@ app.get('/api/galeria', async (req, res) => {
 app.get('/api/galeria/todas', async (req, res) => {
     try {
         const resultado = await consultar(
-            'SELECT * FROM galeria'
+            `SELECT * FROM galeria`
         )
         res.status(200).json(resultado)
     } catch (erro){
@@ -272,7 +272,7 @@ app.get('/api/galeria/todas', async (req, res) => {
 app.get('/api/galeria/atividades', async (req, res) => {
     try {
         const resultado = await consultar(
-            'SELECT * FROM galeria WHERE categoria = "atividades"'
+            `SELECT * FROM galeria WHERE categoria = 'atividades'`
         )
         res.status(200).json(resultado)
     } catch (erro){
@@ -286,7 +286,7 @@ app.get('/api/galeria/atividades', async (req, res) => {
 app.get('/api/galeria/eventos', async (req, res) => {
     try {
         const resultado = await consultar(
-            'SELECT * FROM galeria WHERE categoria = "eventos"'
+            `SELECT * FROM galeria WHERE categoria = 'eventos'`
         )
         res.status(200).json(resultado)
     } catch (erro){
@@ -299,7 +299,7 @@ app.get('/api/galeria/eventos', async (req, res) => {
 app.get('/api/galeria/projetos', async (req, res) => {
     try {
         const resultado = await consultar(
-            'SELECT * FROM galeria WHERE categoria = "projetos"'
+            `SELECT * FROM galeria WHERE categoria = 'projetos'`
         )
         res.status(200).json(resultado)
     } catch (erro){
@@ -312,7 +312,7 @@ app.get('/api/galeria/projetos', async (req, res) => {
 app.get('/api/galeria/esportes', async (req, res) => {
     try {
         const resultado = await consultar(
-            'SELECT * FROM galeria WHERE categoria = "esportes"'
+            `SELECT * FROM galeria WHERE categoria = 'esportes'`
         )
         res.status(200).json(resultado)
     } catch (erro){
@@ -325,7 +325,7 @@ app.get('/api/galeria/esportes', async (req, res) => {
 app.get('/api/galeria/preMilitar', async (req, res) => {
     try {
         const resultado = await consultar(
-            'SELECT * FROM galeria WHERE categoria = "preMilitar"'
+            `SELECT * FROM galeria WHERE categoria = 'preMilitar'`
         )
         res.status(200).json(resultado)
     } catch (erro){
@@ -338,7 +338,7 @@ app.get('/api/galeria/preMilitar', async (req, res) => {
 app.get('/api/galeria/mirins', async (req, res) => {
     try {
         const resultado = await consultar(
-            'SELECT * FROM galeria WHERE categoria = "mirins"'
+            `SELECT * FROM galeria WHERE categoria = 'mirins'`
         )
         res.status(200).json(resultado)
     } catch (erro){
