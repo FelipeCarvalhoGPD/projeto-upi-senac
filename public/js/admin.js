@@ -229,7 +229,8 @@ if(formAdicionarImg){
 
 
 const galeriaAdm = document.getElementById('galeriaAdm')
-galeriaAdm.innerHTML = ''
+if(galeriaAdm){
+    galeriaAdm.innerHTML = ''
 async function chamarImgAdmin(rota = '/api/galeria/admin') {
     try {
         const resp = await fetch(rota);
@@ -258,30 +259,206 @@ async function chamarImgAdmin(rota = '/api/galeria/admin') {
     }
 }
 
-chamarImgAdmin();
- 
-async function excluir(id){
-    try{
-        const resp = await fetch('/api/excluir', {
-            method: 'POST',
-            headers: {'Content-Type':'application/json'},
-            body: JSON.stringify({id})
-        })
-        const resultado = await resp.json();
-        if(!resp.ok){
-            throw new Error('erro na tentativa de conexão')
+    chamarImgAdmin();
+    
+    async function excluir(id){
+        try{
+            const resp = await fetch('/api/excluir', {
+                method: 'POST',
+                headers: {'Content-Type':'application/json'},
+                body: JSON.stringify({id})
+            })
+            const resultado = await resp.json();
+            if(!resp.ok){
+                throw new Error('erro na tentativa de conexão')
+            }
+            alert(resultado.mensagem)
+            await chamarImgAdmin('/api/galeria/admin');
+        }catch(erro){
+            console.log(erro)
+            alert('erro, catch')
+            }
         }
-        alert(resultado.mensagem)
-        await chamarImgAdmin('/api/galeria/admin');
-    }catch(erro){
-        console.log(erro)
-        alert('erro, catch')
+
+    galeriaAdm.addEventListener("click", (evento) => {
+        const botao = evento.target.closest(".botaoExcluirImagem");
+        if (!botao) return;
+        const id = botao.dataset.id;
+        excluir(id);
+    });
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ---------------- API EXTERNA: WIKIMEDIA COMMONS ---------------- */
+
+
+/* =====================================================
+   API EXTERNA - WIKIMEDIA COMMONS
+   BUSCA DE IMAGENS DOS CONCURSOS MILITARES
+===================================================== */
+
+const concursos = ["EPCAR", "ESA", "ESPCEX", "EEAR"];
+
+const containerConcursos = document.getElementById("imagens-concursos");
+const botoesConcursos = document.getElementById("botoes-concursos");
+
+let imagensSelecionadas = [];
+
+// Verifica se a seção existe na página
+if (containerConcursos && botoesConcursos) {
+
+    /* =========================================
+       FUNÇÃO PARA BUSCAR IMAGENS
+    ========================================= */
+
+    async function BuscarImagens(nome) {
+
+        // Limpa seleções anteriores
+        imagensSelecionadas = [];
+
+        containerConcursos.innerHTML = "<p>Buscando imagens...</p>";
+
+        try {
+
+            // Consulta a rota do servidor Node.js
+            const resposta = await fetch(
+                `/api/buscar-imagens?nome=${encodeURIComponent(nome)}`
+            );
+
+            if (!resposta.ok) {
+                throw new Error("Erro ao buscar imagens.");
+            }
+
+            const imagens = await resposta.json();
+
+            // Limpa os resultados anteriores
+            containerConcursos.innerHTML = "";
+
+            // Verifica se existem imagens
+            if (imagens.length === 0) {
+                containerConcursos.textContent =
+                    "Nenhuma imagem encontrada.";
+
+                return;
+            }
+
+            /* =========================================
+               CRIAÇÃO DOS CARDS
+            ========================================= */
+
+            imagens.forEach(imagem => {
+
+                const card = document.createElement("div");
+                card.classList.add("card-concurso");
+
+                // Imagem
+                const img = document.createElement("img");
+
+                img.src = imagem.imagem;
+                img.alt = imagem.titulo;
+                img.loading = "lazy";
+
+                // Título
+                const titulo = document.createElement("p");
+
+                titulo.textContent = imagem.titulo;
+
+                // Label
+                const label = document.createElement("label");
+
+                // Checkbox
+                const checkbox = document.createElement("input");
+
+                checkbox.type = "checkbox";
+                checkbox.classList.add("selecionar-imagem");
+
+                // Evento de seleção
+                checkbox.addEventListener("change", event => {
+
+                    if (event.target.checked) {
+
+                        imagensSelecionadas.push(imagem);
+
+                    } else {
+
+                        imagensSelecionadas = imagensSelecionadas.filter(
+                            item => item !== imagem
+                        );
+
+                    }
+
+                    console.log(
+                        "Imagens selecionadas:",
+                        imagensSelecionadas
+                    );
+
+                });
+
+                label.append(checkbox, " Selecionar");
+
+                // Link da fonte
+                const link = document.createElement("a");
+
+                link.href = imagem.pagina;
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+                link.textContent = "Ver fonte";
+
+                // Montagem do card
+                card.append(img, titulo, label, link);
+
+                containerConcursos.appendChild(card);
+
+            });
+
+        } catch (erro) {
+
+            containerConcursos.textContent =
+                "Erro ao buscar imagens.";
+
+            console.error("Erro na API Wikimedia:", erro);
+
         }
+
     }
 
-galeriaAdm.addEventListener("click", (evento) => {
-    const botao = evento.target.closest(".botaoExcluirImagem");
-    if (!botao) return;
-    const id = botao.dataset.id;
-    excluir(id);
-});
+
+    /* =========================================
+       CRIAÇÃO DOS BOTÕES
+    ========================================= */
+
+    concursos.forEach(nome => {
+
+        const botao = document.createElement("button");
+
+        botao.textContent = nome;
+
+        botao.addEventListener("click", () => {
+
+            BuscarImagens(nome);
+
+        });
+
+        botoesConcursos.appendChild(botao);
+
+    });
+
+}
+
+/* =====================================================
+   FIM - WIKIMEDIA COMMONS
+===================================================== */
+
+
+/* --------------------------------------------------------------- */

@@ -22,7 +22,20 @@ if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32) {
 
 app.use(express.json());
 app.use(cookieParser());
-app.use(helmet());
+app.use(
+    helmet({
+        contentSecurityPolicy: {
+            directives: {
+                imgSrc: [
+                    "'self'",
+                    "data:",
+                    "https://upload.wikimedia.org",
+                    "https://thumb.wikimedia.org"
+                ]
+            }
+        }
+    })
+);
 
  
 const upload = multer({
@@ -611,6 +624,83 @@ app.get("/api/admin/pdf", verificarAdmin, async (req, res) => {
         });
     }
 });
+
+
+
+
+
+// API EXTERNA - WIKIMEDIA COMMONS
+
+app.get("/api/buscar-imagens", async (req, res) => {
+    try {
+        const pesquisa = req.query.nome?.trim();
+
+        if (!pesquisa) {
+            return res.status(400).json({
+                erro: "Digite o nome da pesquisa."
+            });
+        }
+
+        const parametros = new URLSearchParams({
+            action: "query",
+            generator: "search",
+            gsrsearch: pesquisa,
+            gsrnamespace: "6",
+            gsrlimit: "12",
+            prop: "imageinfo",
+            iiprop: "url",
+            iiurlwidth: "400",
+            format: "json"
+        });
+
+        const url = `https://commons.wikimedia.org/w/api.php?${parametros}`;
+
+        const resposta = await fetch(url, {
+            headers: {
+                "User-Agent": "UPI-Projeto/1.0 (site educacional)"
+            },
+            signal: AbortSignal.timeout(15000)
+        });
+
+        if (!resposta.ok) {
+            throw new Error(`Wikimedia respondeu com status ${resposta.status}`);
+        }
+
+        const dados = await resposta.json();
+
+        const paginas = dados.query?.pages || {};
+
+        const imagens = Object.values(paginas)
+            .filter(pagina => pagina.imageinfo?.[0]?.thumburl)
+            .map(pagina => {
+                const info = pagina.imageinfo[0];
+
+                return {
+                    titulo: pagina.title || "",
+                    imagem: info.thumburl,
+                    original: info.url,
+                    pagina: info.descriptionurl
+                };
+            });
+
+        return res.json(imagens);
+
+    } catch (erro) {
+        console.error("Erro na busca de imagens:", erro);
+
+        return res.status(500).json({
+            erro: "Não foi possível buscar imagens."
+        });
+    }
+});
+
+
+
+
+
+
+
+
 
 app.listen(PORT, '0.0.0.0', () => {
     console.log(`Servidor rodando na porta ${PORT}`);

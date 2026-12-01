@@ -114,6 +114,37 @@ document.querySelectorAll("[data-href]").forEach(botao => {
         window.location.href = botao.dataset.href;
     });
 });
+
+const botaoConhecer = document.getElementById('botaoConhecer');
+const botaoCadastrar = document.getElementById('botaoCadastrar');
+
+if(botaoConhecer){
+    botaoConhecer.addEventListener('click', () => {
+        window.location.href = '#sobre_a_upi';
+    });
+}
+
+if(botaoCadastrar){
+    botaoCadastrar.addEventListener('click', () => {
+        window.location.href = 'cadastro.html';
+    });
+}
+
+const saibaMais1 = document.getElementById('saibaMais1');
+const saibaMais2 = document.getElementById('saibaMais2');
+
+if(saibaMais1){
+    saibaMais1.addEventListener('click', () => {
+        saibaMais1();
+    });
+}
+
+
+if(saibaMais2){
+    saibaMais2.addEventListener('click', () => {
+        saibaMais2();
+    });
+}
 /*----------------------------------------JS, modal-----------------------------------------*/
 
 
