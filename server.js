@@ -238,14 +238,23 @@ app.post('/api/cadastrarImg', verificarAdmin, upload.single('arquivoImg'), async
             });
         }
         const sql = `
-            INSERT INTO galeria (arquivoImg, tipoMime, categoria)
-            VALUES (?, ?, ?)
+            INSERT INTO galeria (url, arquivoImg, tipoMime, categoria)
+            VALUES (?, ?, ?, ?)
         `;
         const resultado = await consultar(sql, [
+        'temporaria',
         arquivoImg.buffer,
         arquivoImg.mimetype,
         categoria.trim()
         ]);
+
+        const id = resultado.insertId;
+        const url = `/api/imagem/${id}`;
+        await consultar(
+            'UPDATE galeria SET url = ? WHERE id = ?',
+            [url, id]
+        );
+
         res.json({
             mensagem: 'inserção realizada com sucesso',
             resultado: resultado
