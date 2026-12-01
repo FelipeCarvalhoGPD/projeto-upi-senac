@@ -8,10 +8,17 @@ async function chamarImg(rota = '/api/galeria') {
         }
         div.innerHTML = '';
         for (let i = 0; i < resultado.length; i++) {
+            let srcImagem;
+             if (resultado[i].url) {
+                srcImagem = resultado[i].url;
+            }
+            else{
+                srcImagem = `/api/imagem/${resultado[i].id}`;
+            }
             div.innerHTML += `
-                    <div class="foto">
-                        <img src="${resultado[i].url} " alt=" ${resultado[i].categoria}">
-                    </div>
+                <div class="foto">
+                    <img src="${srcImagem} " alt=" ${resultado[i].categoria}">
+                </div>
             `;
         }
     } catch (erro) {

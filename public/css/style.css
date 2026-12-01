@@ -308,6 +308,10 @@ i{
     color: rgb(24, 110, 1);
 }
 
+i.fa-moon{
+    color: white;
+}
+
 .body_admin{
     margin: 0;
     background-color: rgb(247, 247, 249);
@@ -348,6 +352,10 @@ i{
 
 .admin_desenvolvimento i{
     font-size: 3rem;
+}
+
+.admin_desenvolvimento_graficos{
+    display: none;
 }
 
 .conteudo_admin{
@@ -501,7 +509,7 @@ i{
     flex: 0 0 15vw;
     box-sizing: border-box;
     margin: 0;
-    min-height: 100vh;
+    min-height: 160vh;
     height: auto;
     display: flex;
     flex-direction: column;
@@ -1020,151 +1028,86 @@ i{
 /*==============================================================================================================================================*/
 
 
-.card1_projetos{
-    border-radius: 20px;
-    box-shadow: 5px 5px 10px 
-    rgba(0,0,0,0.3);
-    margin-top: 10px;
+.card1_projetos, .card2_projetos {
+    border-radius:15px;
+    border:1px solid rgb(230,230,230);
+    margin-top:10px;
+    margin-bottom:10px;
+    box-shadow:none;
 }
-
-.card2_projetos{
-    border-radius: 20px;
-    box-shadow: 5px 5px 10px 
-    rgba(0,0,0,0.3);
-    margin-bottom: 10px;
-    
+ 
+.foto1, .foto2 {
+    border-radius:12px;
+    box-shadow:none;
 }
-
-.foto1{
-    
-    border-radius: 10px;
-   
+ 
+.aha1, .aha2 {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:rgb(24,110,1);
+    margin-bottom:40px;
+    font-family:'Roboto',sans-serif;
+    font-weight:700;
+    font-size:2rem;
 }
-
-.foto2{
-    
-    border-radius: 10px;
-   
+ 
+.p1, .p2 {
+    margin-left:11%;
+    text-align:justify;
+    font-family:'Roboto',sans-serif;
+    font-weight:500;
+    font-size:27px;
+    margin-bottom:100px;
 }
-
-.aha1{
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color:rgb(24, 110, 1);
-    margin-bottom: 40px;
-    font-family: 'Roboto', sans-serif;
-    font-weight: 700;
-    font-size: 2rem;
+ 
+.card1_conteudo {
+    margin-left:5%;
+    align-items:center;
+    margin-top:30px;
+    display:flex;
+    flex-direction:row;
+    padding-bottom:80px;
 }
-
-.aha2{
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color:rgb(24, 110, 1);
-    margin-bottom: 40px;
-    font-family: 'Roboto', sans-serif;
-    font-weight: 700;
-    font-size: 2rem;
+ 
+.card2_conteudo {
+    margin-top:30px;
+    display:flex;
+    flex-direction:row;
+    padding-bottom:80px;
+    margin-left:5%;
+    align-items:center;
 }
-
-.p1{
-    margin-left: 11%;
-    text-align: justify;
-    font-family: 'Roboto', sans-serif;
-    font-weight: 500;
-    font-size: 27px;
-    margin-bottom: 100px;
-    
+ 
+/* BOTOES */
+.botao1, .botao2 {
+    margin-left:50%;
+    margin-bottom:30px;
+    display:inline-block;
+    padding:12px 30px;
+    background:rgb(24,110,1);
+    color:white;
+    text-decoration:none;
+    font-size:20px;
+    font-weight:600;
+    border:1px solid rgb(24,110,1);
+    border-radius:8px;
+    cursor:pointer;
+    transition:0.2s;
+    box-shadow:none;
+    text-transform:uppercase;
+    letter-spacing:0.5px;
 }
-
-.p2{
-    margin-left: 11%;
-    text-align: justify;
-    font-family: 'Roboto', sans-serif;
-    font-weight: 500;
-    font-size: 27px;
-    margin-bottom: 100px;
+ 
+.botao1:hover, .botao2:hover {
+    background:rgb(18,85,0);
+    border-color:rgb(18,85,0);
+    transform:translateY(-2px);
+    box-shadow:none;
 }
-
-
-.card1_conteudo{
-    margin-left: 5%;
-    align-items: center;
-    margin-top: 30px;
-    display: flex;
-    flex-direction: row;
-    padding-bottom: 80px;
-}
-
-.card2_conteudo{
-    margin-top: 30px;
-    display: flex;
-    flex-direction: row;
-    padding-bottom: 80px;
-    margin-left: 5%;
-    align-items: center;
-}
-
-
-
-.botao1 {
-margin-left: 50%;
-margin-bottom: 30px;
-display: inline-block;
-padding: 15px 35px;
-background: linear-gradient(135deg, #2e7d32, #1b5e20);
-color: white;
-text-decoration: none;
-font-size:25px;
-font-weight: bold;
-border: 2px solid #8bc34a;
-border-radius: 8px;
-cursor: pointer;
-transition: all 0.3s ease;
-box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
-text-transform: uppercase;
-letter-spacing: 1px;
-}
-
-.botao1:hover {
-background: linear-gradient(135deg, #388e3c, #2e7d32);
-transform: translateY(-3px);
-box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
-}
-
-.botao1:active {
-transform: scale(0.96);
-}
-
-.botao2 {
-margin-left: 50%;
-margin-bottom: 30px;
-display: inline-block;
-padding: 15px 35px;
-background: linear-gradient(135deg, #2e7d32, #1b5e20);
-color: white;
-text-decoration: none;
-font-size: 25px;
-font-weight: bold;
-border: 2px solid #8bc34a;
-border-radius: 8px;
-cursor: pointer;
-transition: all 0.3s ease;
-box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
-text-transform: uppercase;
-letter-spacing: 1px;
-}
-
-.botao2:hover {
-background: linear-gradient(135deg, #388e3c, #2e7d32);
-transform: translateY(-3px);
-box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
-}
-
-.botao2:active {
-transform: scale(0.96);
+ 
+.botao1:active, .botao2:active {
+    transform:scale(0.98);
 }
 
 
@@ -1476,108 +1419,188 @@ transform: scale(0.96);
 
 /*------------------------------------------------------------------------------*/
 
-.logo{
-    width:250px;
-    margin-bottom:20px;
+/* LOGIN UPI */
+.pagina_login {
+    margin:0;
+    min-height:100vh;
+    background-color:white;
+    font-family:'Roboto',sans-serif;
 }
-
-.inputs_login{
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    text-align: center;
+ 
+.pagina_login .area_login {
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:0 20px 40px;
+    position:relative;
 }
-
-.inputs_login input{
-    width: 100%;
-    height: 40px;
-    border-radius: 10px;
-    padding: 5px;
-    border: none;
-    padding-left: 10px;
+ 
+.pagina_login .area_login::before {
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:30vh;
+    background-color:rgb(24,110,1);
 }
-
-.voltar_login p{
-    margin-top: 10px;
+ 
+/* LOGOTIPO */
+.pagina_login .logo_login {
+    position:relative;
+    z-index:1;
+    display:flex;
+    justify-content:center;
+    margin:30px 0;
 }
-
-.card_login p{
-    font-family: 'Roboto', sans-serif;
-    text-align: left;
-    font-size: 1rem;
-    color: white;
-    font-weight: 600;
+ 
+.pagina_login .logo_login img {
+    width:140px;
+    height:auto;
+    object-fit:contain;
 }
-.card_login p:hover{
-    text-decoration: underline;
-    cursor: pointer;
+ 
+/* FORMULARIO */
+.pagina_login .login_lado_formulario {
+    width:100%;
+    display:flex;
+    justify-content:center;
+    position:relative;
+    z-index:1;
 }
-
-.botao_login{
-    background-color:rgba(28, 64, 11);
-    border-radius: 10px;
-    color: white;
-    font-family: 'Roboto', sans-serif;
-    font-weight: 500;
-    font-size: 1.15rem;
-    border: none;
-    width: auto;
-    height: 4.5vh;
-    margin-top: 20px;
-    text-align: center;
+ 
+.pagina_login .card_login {
+    width:100%;
+    max-width:450px;
+    padding:15px 5px;
 }
-
-.botao_login:hover{
-    transition: 0.2s;
-    transform: translateY(-2px);
-    cursor: pointer;
-    outline: 1.5px solid white;
+ 
+/* TITULO */
+.pagina_login .card_login h2 {
+    font-size:2.2rem;
+    font-weight:700;
+    color:rgb(30,30,30);
+    text-align:center;
+    margin-bottom:12px;
 }
-
-#titulo_card_login{
-    color: rgb(255, 255, 255);
-    font-family: 'Roboto', sans-serif;
+ 
+.pagina_login .login_texto_inicial {
+    color:rgb(110,110,110);
+    font-size:1.1rem;
+    text-align:center;
+    line-height:1.6;
+    margin-bottom:30px;
 }
-
-.senha-container{
-    position: relative;
+ 
+/* CAMPOS */
+.pagina_login .campo_login {
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    margin-bottom:22px;
 }
-
-.senha-container i{
-    font-size: 1.5rem;
-    color: black;
+ 
+.pagina_login .campo_login label {
+    font-size:1rem;
+    font-weight:600;
+    color:rgb(40,40,40);
 }
-
-#olho{
-    position: absolute;
-    right: 10px;
-    top: 50%;
-    transform: translateY(-50%);
-    cursor: pointer;
-    font-size: 22px;
+ 
+.pagina_login .campo_login_input {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    width:100%;
+    border:1px solid rgb(210,210,210);
+    border-radius:7px;
+    padding:0 14px;
+    background-color:white;
 }
-
-.area_login{
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    margin-top: 8%;
+ 
+.pagina_login .campo_login_input:focus-within {
+    border-color:rgb(24,110,1);
 }
-
-.area_login img{
-    width: 200px;
-    margin-bottom: 10px;
+ 
+.pagina_login .campo_login_input i {
+    color:rgb(24,110,1);
 }
-
-.card_login{
-    background-color: rgba(15, 71, 0, 0.901);
-    padding: 30px;
-    text-align: center;
-    border-radius: 5px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-    border: 2px solid black;
-    width: 28%;
+ 
+.pagina_login .campo_login_input input {
+    width:100%;
+    min-width:0;
+    height:43px;
+    border:none;
+    outline:none;
+    background:none;
+    font-family:'Roboto',sans-serif;
+    font-size:1rem;
+    color:black;
+}
+ 
+.pagina_login .campo_login_input input::placeholder {
+    color:rgb(150,150,150);
+}
+ 
+.pagina_login .senha-container {
+    margin:0;
+    max-width:none;
+}
+ 
+/* OLHO */
+.pagina_login #olho {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    color:rgb(100,100,100);
+    padding:5px;
+}
+ 
+.pagina_login #olho:hover {
+    color:rgb(24,110,1);
+}
+ 
+/* BOTAO */
+.pagina_login .botao_login {
+    width:100%;
+    height:45px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    margin-top:10px;
+    background-color:rgb(24,110,1);
+    color:white;
+    border:none;
+    border-radius:7px;
+    font-family:'Roboto',sans-serif;
+    font-size:1rem;
+    font-weight:600;
+    cursor:pointer;
+}
+ 
+.pagina_login .botao_login:hover {
+    background-color:rgb(18,85,0);
+}
+ 
+.pagina_login .botao_login:active {
+    opacity:.8;
+}
+ 
+/* VOLTAR */
+.pagina_login .voltar_login {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    margin-top:25px;
+    color:rgb(100,100,100);
+    font-size:1rem;
+}
+ 
+.pagina_login .voltar_login:hover {
+    color:rgb(24,110,1);
 }
 
 /*----------------------------------------------------------------------------------------*/
@@ -1753,6 +1776,37 @@ transform: scale(0.96);
 .cardCadastro hr{
     display: none;
 }
+
+#grafico{
+    margin-top: 30px;
+    margin-left: 50px;
+    display: block;
+}
+#btnGerarPDF{
+    background-color: rgb(24, 110, 1);
+    border-radius: 5px;
+    color: white;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 500;
+    font-size: 1rem;
+    border: none;
+    width: 15%;
+    height: 3.5vh;
+    margin-top: 15px;
+    margin-left: 40px;
+}
+
+#btnGerarPDF:hover{
+    transition: 0.2s;
+    transform: translateY(-2px);
+    cursor: pointer;
+    background-color: rgba(24, 110, 1, 0.6);
+}
+
+.avisoGraficosWeb{
+    display: none;
+}
+
 /*---------------------------------------------- Responsividade -------------------------------------------------*/
 @media (max-width: 300px) {
     .logotipo_upi_header{
@@ -1892,6 +1946,35 @@ transform: scale(0.96);
         text-decoration: none;
         font-size: 25px;
         font-family: 'Roboto', sans-serif;
+    }
+
+    #grafico{
+        display: none;
+    }
+    
+    .avisoGraficosWeb{
+        display: block;
+    }
+
+    .admin_desenvolvimento_graficos{
+        margin-left: 30%;
+        margin-top: 20%;
+        font-size: 1.5rem;
+        color: rgb(117, 117, 117);
+        opacity: 30%;
+        font-weight: 700;
+        font-family: 'Roboto', sans-serif;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 30px;
+    }
+
+    .admin_desenvolvimento_graficos i{
+        font-size: 3rem;
+    }
+    .admin_header_info button{
+        display: none;
     }
 }
 
@@ -2074,6 +2157,42 @@ transform: scale(0.96);
         width: 90%;
         margin-inline: auto;
         margin-bottom: 20px;
+    }
+    #grafico{
+        display: none;
+    }
+
+    #btnGerarPDF{
+        margin-left: 7.5%;
+        margin-right: 7.5%;
+        width: 85%;
+    }
+    .admin_desenvolvimento_graficos{
+        color: rgb(117, 117, 117);
+        opacity: 30%;
+        font-weight: 700;
+        font-family: 'Roboto', sans-serif;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 30px;
+        margin: 0;
+        margin-top: 35%;
+        flex-direction: column;
+        font-size: 1rem;
+        gap: 0;
+    }
+
+     .admin_desenvolvimento_graficos p{
+        text-align: center;
+     }
+
+    .admin_desenvolvimento_graficos i{
+        font-size: 2rem;
+    }
+
+    .admin_header_info button{
+        display: none;
     }
     /*----------------------- Felipe ---------------------------*/
 
@@ -2329,9 +2448,6 @@ transform: scale(0.96);
 }
 
 @media (min-width: 601px) and (max-width: 1024px) {
-    *{
-        border: 1.5px solid red;
-    }
     nav a{
         display: none;
     }
@@ -2347,7 +2463,7 @@ transform: scale(0.96);
     }
 
     .titulo_admin_header{
-        font-size: 1.25rem;
+        font-size: 1rem;
     }
 
     .logotipo_upi_admin_header{
@@ -2726,6 +2842,16 @@ body.modo-escuro .botao_conhecer_banner:hover, body.modo-escuro .botao_saibamais
     background: rgb(30, 29, 29);
     color: #fff;
     border-color: #fff;
+}
+
+body.modo-escuro #btnGerarPDF{
+    background: rgb(30, 29, 29);
+    color: #fff;
+    border: 2px solid #fff;
+}
+
+body.modo-escuro #btnGerarPDF:hover{
+    background-color: rgba(255, 255, 255, 0.5)
 }
 
 body.modo-escuro .insercoes button{

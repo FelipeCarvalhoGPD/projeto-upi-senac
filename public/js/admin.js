@@ -1,4 +1,3 @@
-/*Função com áuxilio do CHAT GPT*/
 document.addEventListener("DOMContentLoaded", () => {
     const botaoSair = document.getElementById("botao_header_sair");
     if(botaoSair){
@@ -21,9 +20,7 @@ async function logoutAdmin(){
         alert("Erro ao sair. Confira o console do navegador.");
     }
 }
-/*Função com áuxilio do CHAT GPT*/
 
-/*Função exibir mensagems na página de a=dmin*/
 fetch('/api/mensagens')
     .then(resp => resp.json())
     .then(mensagens => {
@@ -43,40 +40,10 @@ fetch('/api/mensagens')
         });
     })
 .catch(erro => console.error(erro));
-/*Função exibir mensagems na página de a=dmin*/
-
-/*
-const formAdicionarImg = document.getElementById('formAdicionarImg');
-formAdicionarImg.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const url = document.getElementById('url').value;
-    const categoria = document.getElementById('categoria').value;
-    const dadosImg = {
-        url: url,
-        categoria: categoria
-    };
-    try {
-        const resp = await fetch('/api/admin/adicionarImg', {
-            method: 'POST',
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify(dadosImg)
-        });
-        const resultado = await resp.json();
-        if (!resp.ok) {
-            throw new Error(resultado.erro);
-        }
-        formAdicionarImg.reset();
-        alert('imagem adicionada');
-    } catch (erro) {
-        alert(erro.message);
-    }
-});
-*/
 
 
 const exibirInsercoes = document.getElementById('exibirInsercoes');
+
 
 const botaoTodas = document.getElementById("botaoTodas");
 if(botaoTodas){
@@ -108,7 +75,6 @@ if(botaoCronologicaInversa){
         CronologicaInversa()
     })
 }
-
 
 async function Contagem() {
     try{
@@ -221,3 +187,97 @@ async function CronologicaInversa() {
     }
 }
 
+const formAdicionarImg = document.getElementById('adicionarImagem');
+formAdicionarImg.addEventListener('submit', async(e)=>{
+    e.preventDefault();
+ 
+    const arquivoImg = document.getElementById('arquivoImg').files[0];
+    const categoria = document.getElementById('categoria').value;
+    if (!arquivoImg) {
+        alert('Selecione uma imagem!');
+        return;
+    }
+    if (!categoria) {
+    alert('Selecione uma categoria!');
+    return;
+    }
+ 
+    const dados = new FormData();
+    dados.append('arquivoImg', arquivoImg);
+    dados.append('categoria', categoria);
+ 
+    try{
+        const resp = await fetch('/api/cadastrarImg', {
+            method: 'POST',
+            body: dados
+        })
+        const resultado = await resp.json()
+        if(!resp.ok){
+            throw new Error(resultado.erro)
+        }
+        alert(resultado.mensagem)
+    }
+    catch(erro){
+        console.log(erro)
+        alert('erro de conexao, catch')
+    }
+})
+
+const galeriaAdm = document.getElementById('galeriaAdm')
+galeriaAdm.innerHTML = ''
+async function chamarImgAdmin(rota = '/api/galeria/admin') {
+    try {
+        const resp = await fetch(rota);
+        const resultado = await resp.json();
+        if (!resp.ok) {
+            throw new Error(resultado.erro);
+        }
+        galeriaAdm.innerHTML = '';
+        for (let i = 0; i < resultado.length; i++) {
+            let srcImagem;
+            if (resultado[i].url) {
+                srcImagem = resultado[i].url;
+            }
+            else{
+                srcImagem = `/api/imagem/admin/${resultado[i].id}`;
+            }
+            galeriaAdm.innerHTML += `
+                <div class="foto">
+                    <img src="${srcImagem}" alt="${resultado[i].categoria}">
+                    <button type="click" class="botaoExcluirImagem" data-id="${resultado[i].id}">Excluir</button>
+                </div>
+            `;
+        }
+    } catch (erro) {
+        alert(erro.message);
+    }
+}
+
+chamarImgAdmin();
+ 
+async function excluir(id){
+    try{
+        console.log(id)
+        const resp = await fetch('/api/excluir', {
+            method: 'POST',
+            headers: {'Content-Type':'application/json'},
+            body: JSON.stringify({id})
+        })
+        const resultado = await resp.json();
+        if(!resp.ok){
+            throw new Error('erro na tentativa de conexão')
+        }
+        alert(resultado.mensagem)
+    }
+    catch(erro){
+        console.log(erro)
+        alert('erro, catch')
+    }
+}
+
+galeriaAdm.addEventListener("click", (evento) => {
+    const botao = evento.target.closest(".botaoExcluirImagem");
+    if (!botao) return;
+    const id = botao.dataset.id;
+    excluir(id);
+});

@@ -19,6 +19,7 @@
             <div class="admin_header_info">
                 <h2><i class="fa-solid fa-screwdriver-wrench"></i><p>Painel Administrativo</p></h2>
                 <h2><i class="fa-solid fa-circle-user"></i><p>Administrador</p></h2>
+                <button class="botao_header" id="modo-escuro"><i class="fa-solid fa-moon"></i></button>
             </div>
             <button type="button" id="botao_header_sair" class="botao_header_sair"><i class="fa-solid fa-right-from-bracket"></i><p>Sair</p></button>
         </div>
@@ -34,7 +35,7 @@
                 <li><a href="admin_mensagens.html">Mensagens</a></li>
                 <li><a href="admin_consultas.html">Consultas</a></li>
                 <li><a href="admin_galeria.html">Galeria de Imagens</a></li>
-                <button class="botao_header" id="modo-escuro" onclick="alternarModo()"><i class="fa-solid fa-moon"></i></button>
+                <button class="botao_header" id="modo-escuro"><i class="fa-solid fa-moon"></i></button>
             </ul>
         </div>
     </header>
@@ -52,6 +53,9 @@
             <button data-href="admin_galeria.html" class="item_menu_admin_ativo" id="item_menu_admin_ativo">
                 <i class="fa-solid fa-images"></i><p>Galeria de Imagens</p>
             </button>
+            <button data-href="admin_graficos.html" class="item_menu_admin">
+                <i class="fa-solid fa-chart-pie"></i><p>Gráficos</p>
+            </button>
         </section>
         <main>
             <section class="conteudo_admin">
@@ -61,6 +65,28 @@
                 </section>
                 <div class="admin_desenvolvimento">
                     <i class="fa-solid fa-code"></i><h1>Em Deselvovimento...</h1>
+                </div>
+                <div id="div_galeria">
+                <section class="excluirImg">
+                    <div id="galeriaAdm">
+                        
+                    </div>
+                </section>
+                </div>
+                <div class="adicionarImg"> 
+                <form id="adicionarImagem" enctype="multipart/form-data"> 
+                    <input type="file" id="arquivoImg" name="arquivoImg" accept ="image/*" required> 
+                    <select id="categoria" name="categoria" required> 
+                        <option value=""> Selecione uma categoria</option> 
+                        <option value="eventos">Eventos</option> 
+                        <option value="atividades">Atividades</option> 
+                        <option value="projetos">Projetos</option> 
+                        <option value="esportes">Esportes</option> 
+                        <option value="preMilitar">Pré-militar</option> 
+                        <option value="mirins">Mirins</option> 
+                    </select> 
+                    <button type="submit">Adicionar imagem</button> 
+                </form> 
                 </div>
             </section>
         </main>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,26 +9,41 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&display=swap" rel="stylesheet">
-    <title>Login</title>
+    <title>Login - UPI</title>
 </head>
-<body>
-    <section class="area_login">
-        <img src="ícones/logotipo_UPI.png">
-        <section class="card_login">
-            <form id="formlogin">
-                <h1 id="titulo_card_login">Acesso de Administrador:</h1><br>
-                <div class="inputs_login">
-                <input id="email" maxlength="100" type="email" placeholder="exemplo@gmail" required><br>
-                    <div class="senha-container">
-                        <input type="text" id="senha" maxlength="25" placeholder="Digite sua senha" required>
-                        <span id="olho"><i class="fa-regular fa-eye"></i></i></span>
+<body class="pagina_login">
+    <main class="area_login">
+        <div class="logo_login">
+            <img src="ícones/logotipo_UPI.png" alt="Logotipo UPI">
+        </div><br><br><br><br><br><br>
+        <section class="login_lado_formulario">
+            <div class="card_login">
+                <h2 id="titulo_card_login">Área Administrativa</h2>
+                <p class="login_texto_inicial">Entre com suas credenciais para acessar o painel administrativo.</p>
+                <form id="formlogin">
+                    <div class="campo_login">
+                        <label for="email">E-mail</label>
+                        <div class="campo_login_input">
+                            <i class="fa-regular fa-envelope"></i>
+                            <input id="email" maxlength="100" type="email" placeholder="Digite seu e-mail" autocomplete="username" required>
+                        </div>
                     </div>
-                    <button type="submit" id="but12" class="botao_login">Acessar Área Administrativa</button>
-                </div>
-            </form>
-            <a class="voltar_login" href="cadastro.html"><p>&#8592; Voltar ao site</p></a>
+                    <div class="campo_login">
+                        <label for="senha">Senha</label>
+                        <div class="campo_login_input senha-container">
+                            <i class="fa-solid fa-lock"></i>
+                            <input type="password" id="senha" maxlength="25" placeholder="Digite sua senha" autocomplete="current-password" required>
+                            <span id="olho" aria-label="Mostrar ou ocultar senha">
+                                <i class="fa-regular fa-eye-slash"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <button type="submit" id="but12" class="botao_login">Acessar painel <i class="fa-solid fa-arrow-right"></i></button>
+                </form>
+                <a class="voltar_login" href="index.html"><i class="fa-solid fa-arrow-left"></i> Voltar ao site</a>
+            </div>
         </section>
-    </section>
+    </main>
     <script src="js/AOS.js" defer></script>
     <script src="js/script.js" defer></script>
     <script src="js/login.js" defer></script>

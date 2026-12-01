@@ -6,7 +6,7 @@ import helmet from "helmet";
 import rateLimit from "express-rate-limit"
 import mysql from "mysql2/promise";
 import "dotenv/config";
-import { readFileSync } from "node:fs";
+import multer from 'multer';
 
 const app = express();
 const TEMPO_SESSAO = 15;
@@ -22,6 +22,10 @@ app.use(express.json());
 app.use(cookieParser());
 app.use(helmet());
 
+ 
+const upload = multer({
+    storage: multer.memoryStorage()
+});
 /*----------------------- Sobre a verificação de admin logado ---------------------*/
 
 const opcoesCookies = {
@@ -58,7 +62,8 @@ const paginasAdmin = [
     '/admin.html',
     '/admin_mensagens.html',
     '/admin_consultas.html',
-    '/admin_galeria.html'
+    '/admin_galeria.html',
+    '/admin_graficos.html'
 ];
 
 paginasAdmin.forEach((pagina) => {
@@ -85,12 +90,11 @@ app.use(express.static('public'));
 const pool = mysql.createPool({
     host: process.env.DB_HOST,
     user: process.env.DB_USER,
-    port: Number(process.env.DB_PORT) || 3306,
+    port: Number(process.env.DB_PORT),
     password: process.env.DB_PASSWORD,
     database: process.env.DB_NAME,
     ssl: {
-        ca: readFileSync(process.env.DB_SSL_CA_PATH || "./ca.pem"),
-        rejectUnauthorized: true
+        ca: process.env.DB_CA_CERT
     },
     waitForConnections: true,
     connectionLimit: 5,
@@ -221,44 +225,129 @@ app.get("/api/mensagens", verificarAdmin, async (req, res) => {
     }
 });
 
-
-
-
-
-app.post('/api/admin/adicionarImg', verificarAdmin, async (req, res) => {
+app.post('/api/cadastrarImg', verificarAdmin, upload.single('arquivoImg'), async (req, res) => {
     try {
-        const { url, categoria } = req.body;
-        if (!url || !categoria) {
-            return res.status(400).json({ erro: 'preencha todos os campos.' });
+        const arquivoImg = req.file;
+        const categoria = req.body.categoria;
+        
+        if (!arquivoImg || !categoria) {
+            return res.status(400).json({
+                erro: 'Preencha todos os campos.'
+            });
         }
         const sql = `
-            INSERT INTO galeria (url, categoria)
-            VALUES (?, ?)
+            INSERT INTO galeria (arquivoImg, tipoMime, categoria)
+            VALUES (?, ?, ?)
         `;
         const resultado = await consultar(sql, [
-            url.trim(),
-            categoria.trim(),
+        arquivoImg.buffer,
+        arquivoImg.mimetype,
+        categoria.trim()
         ]);
-        res.json(resultado);
+        res.json({
+            mensagem: 'inserção realizada com sucesso',
+            resultado: resultado
+        });
     } catch (erro) {
         console.error(erro);
-        res.status(500).json({ erro: 'erro de conexão' });
+        res.status(500).json({ erro: 'erro ao cadastrar img' });
     }
 });
 
-app.get('/api/galeria', async (req, res) => {
+
+
+app.get('/api/imagem/admin/:id', async (req, res) => {
     try {
-        const resultado = await consultar('SELECT * FROM galeria');
+        const id = req.params.id;
+        const resultado = await consultar(
+            'SELECT arquivoImg, tipoMime FROM galeria WHERE id = ?',
+            [id]
+        );
+        if (resultado.length === 0 || !resultado[0].arquivoImg) {
+            return res.status(404).json({
+                erro: 'Imagem não encontrada.'
+            });
+        }
+        res.set('Content-Type', resultado[0].tipoMime);
+        res.send(resultado[0].arquivoImg);
+    } catch (erro) {
+        console.error(erro);
+ 
+        res.status(500).json({
+            erro: 'Erro ao buscar imagem.'
+        });
+    }
+});
+ 
+app.get('/api/galeria/admin', async (req, res) => {
+    try {
+        const resultado = await consultar('SELECT id, url, categoria FROM galeria');
+        console.log(resultado)
         res.json(resultado);
     } catch (erro) {
         res.status(500).json({ erro: 'Erro ao consultar o banco' });
     }
 });
+ 
+/*-------------------------parte de excluir------------------*/
+app.post('/api/excluir', verificarAdmin, async(req,res)=>{
+    try{
+        const id = req.body.id;
+        console.log(id)
+        await consultar(
+            'DELETE FROM galeria WHERE id = ?',
+            [id]
+        );
+        res.json({mensagem: 'imagem deletada'})
+    }
+    catch(erro){
+        console.error(erro);
+        res.status(500).json({ erro: 'erro ao excluir img' });
+    }
+})
+ 
+/*-------------------------parte de excluir------------------*/
+/*---------------------parte do painel admin--------------------- */
+
+
+
+app.get('/api/imagem/:id', async (req, res) => {
+    try {
+        const id = req.params.id;
+        const resultado = await consultar(
+            'SELECT arquivoImg, tipoMime FROM galeria WHERE id = ?',
+            [id]
+        );
+        if (resultado.length === 0 || !resultado[0].arquivoImg) {
+            return res.status(404).json({
+                erro: 'Imagem não encontrada.'
+            });
+        }
+        res.set('Content-Type', resultado[0].tipoMime);
+        res.send(resultado[0].arquivoImg);
+    } catch (erro) {
+        console.error(erro);
+ 
+        res.status(500).json({
+            erro: 'Erro ao buscar imagem.'
+        });
+    }
+});
+
+app.get('/api/galeria', async (req, res) => {
+    try {
+        const resultado = await consultar('SELECT id, url, categoria FROM galeria');
+        res.json(resultado);
+    } catch (erro) {
+        res.status(500).json({ erro: 'Erro ao consultar o banco' });
+    }
+});
+ 
 
 app.get('/api/galeria/todas', async (req, res) => {
     try {
         const resultado = await consultar(
-            `SELECT * FROM galeria`
+            'SELECT id, url, categoria FROM galeria'
         )
         res.status(200).json(resultado)
     } catch (erro){
@@ -447,10 +536,69 @@ app.post('/api/login', limiteLogin, async (req, res) => {
     }
 });
 
-const servidor = app.listen(PORT, () => {
-    console.log(`Servidor rodando na porta ${PORT}`);
+
+
+app.get('/api/graficos', verificarAdmin, async(req, res) => {
+    try{
+        const ano = req.query.ano;
+        const [alunosMatriculados] = await pool.execute(`
+            SELECT dataMatricula, genero, dataNascimento, enderecoBairro, projeto, turno FROM alunosMatriculados    
+        `)
+        const resp = await fetch('http://127.0.0.1:5001/graficos', {
+            method: 'POST',
+            headers: {'Content-Type':'application/json'},
+            body: JSON.stringify({alunosMatriculados, ano: ano || null})
+        })
+        if(!resp.ok){
+            throw new Error('o python não conseguiu gerar os graficos')
+        }
+        const img = Buffer.from(await resp.arrayBuffer())
+        res.setHeader('Content-Type', 'image/png')
+        res.setHeader('Content-Disposition', 'inline;filename = graficos.png')
+        res.send(img)
+    }
+    catch(erro){
+         res.status(500).json({erro : 'erro na comunicacao com o py'})
+    }
+})
+
+app.get("/api/admin/pdf", verificarAdmin, async (req, res) => {
+    try {
+        const alunos = await consultar(
+            "SELECT * FROM alunosMatriculados ORDER BY id DESC"
+        );
+ 
+        const resposta = await fetch("http://127.0.0.1:5001/pdf", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ alunos })
+        });
+ 
+        if (!resposta.ok) {
+            throw new Error("Erro ao gerar PDF");
+        }
+ 
+        const pdf = Buffer.from(await resposta.arrayBuffer());
+ 
+        res.setHeader("Content-Type", "application/pdf");
+        res.setHeader(
+            "Content-Disposition",
+            'attachment; filename="relatorio_UPI.pdf"'
+        );
+ 
+        res.send(pdf);
+ 
+    } catch (erro) {
+        console.log(erro);
+ 
+        res.status(500).json({
+            erro: "Erro de comunicação com o Python"
+        });
+    }
 });
 
-servidor.on("error", (erro) => {
-    console.error("Erro ao iniciar servidor:", erro);
+const servidor = app.listen(PORT, '0.0.0.0', () => {
+    console.log(`Servidor rodando na porta ${PORT}`);
 });
