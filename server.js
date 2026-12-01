@@ -7,6 +7,7 @@ import rateLimit from "express-rate-limit"
 import mysql from "mysql2/promise";
 import "dotenv/config";
 import multer from 'multer';
+import fs from 'node:fs';
 
 const app = express();
 const TEMPO_SESSAO = 15;
@@ -94,12 +95,35 @@ const pool = mysql.createPool({
     password: process.env.DB_PASSWORD,
     database: process.env.DB_NAME,
     ssl: {
-        ca: process.env.DB_CA_CERT
+    ca: fs.readFileSync('/etc/secrets/ca.pem', 'utf8')
     },
     waitForConnections: true,
     connectionLimit: 5,
     queueLimit: 0
 });
+
+
+
+async function testarConexao() {
+    try {
+        const [resultado] = await pool.query(
+            'SELECT DATABASE() AS banco'
+        );
+
+        console.log('CONEXÃO COM AIVEN ESTABELECIDA!');
+        console.log('Banco conectado:', resultado[0].banco);
+
+    } catch (erro) {
+        console.error('ERRO AO CONECTAR COM AIVEN!');
+        console.error('Código:', erro.code);
+        console.error('Mensagem:', erro.message);
+
+        throw erro;
+    }
+}
+
+
+
 
 async function consultar(sql, valores = []) {
     const [resultado] = await pool.execute(sql, valores);
@@ -599,6 +623,20 @@ app.get("/api/admin/pdf", verificarAdmin, async (req, res) => {
     }
 });
 
-const servidor = app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Servidor rodando na porta ${PORT}`);
-});
+
+
+
+async function iniciarServidor() {
+    try {
+        await testarConexao();
+
+        app.listen(PORT, '0.0.0.0', () => {
+            console.log(`Servidor rodando na porta ${PORT}`);
+        });
+
+    } catch (erro) {
+        process.exit(1);
+    }
+}
+
+iniciarServidor();
