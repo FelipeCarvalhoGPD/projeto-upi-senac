@@ -71,8 +71,7 @@ def gerarGrafico():
             axs[1,0].set_yticks(range(0, 501, 100))
             
 
-        #RESOLVER FILTRO#
-
+        #RESOLVER#
         matriculas_por_mes = {}
         for alunos in alunosMatriculados:
             data = alunos["dataMatricula"]
@@ -87,11 +86,21 @@ def gerarGrafico():
         axs[1,1].set_title("Evolução de matrículas por mês", fontsize=12, fontweight="bold")
         axs[1,1].set_xlabel("Mês")
         axs[1,1].set_ylabel("Quantidade de matrículas")
-        axs[1,1].grid(True, alpha=0.3)
-        axs[1,1].tick_params(axis="x", rotation=65)
-        axs[1,1].set_yticks(range(0, max(quantidade_matriculas) + 10, 10))
+        axs[1,1].grid(True, alpha=0.2)
 
-        #RESOLVER FILTRO#
+        if len(meses) <= 12:
+            intervalo = 1
+        else:
+            intervalo = 3
+
+        axs[1,1].set_xticks(range(0, len(meses), intervalo))
+        axs[1,1].set_xticklabels(
+            [meses[i] for i in range(0, len(meses), intervalo)],
+            rotation=65,
+            ha="right"
+        )
+        axs[1,1].set_yticks(range(0, max(quantidade_matriculas) + 5, 5))
+        #RESOLVER#
 
 
 
@@ -99,6 +108,7 @@ def gerarGrafico():
         quantidade = Counter(turno)
         axs[2,0].pie(quantidade.values(), labels=quantidade.keys(), autopct="%1.1f%%", startangle=90, colors=["#345678", "#E9B949", "#E58A45", ])
         axs[2,0].set_title("Distribuicao de alunos por turno", fontsize=14, fontweight="bold")
+
 
 
         bairros = [a["enderecoBairro"] for a in alunosMatriculados]

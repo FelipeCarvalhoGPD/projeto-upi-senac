@@ -96,7 +96,10 @@ const pool = mysql.createPool({
     password: process.env.DB_PASSWORD,
     database: process.env.DB_NAME,
     ssl: {
-        ca: fs.readFileSync('/etc/secrets/ca.pem', 'utf8')
+        ca: fs.readFileSync(
+            process.env.DB_CA_CERT_PATH || '/etc/secrets/ca.pem',
+            'utf8'
+        )
     },
     waitForConnections: true,
     connectionLimit: 5,
@@ -293,7 +296,6 @@ app.get('/api/imagem/admin/:id', async (req, res) => {
 app.get('/api/galeria/admin', async (req, res) => {
     try {
         const resultado = await consultar('SELECT id, url, categoria FROM galeria');
-        console.log(resultado)
         res.json(resultado);
     } catch (erro) {
         res.status(500).json({ erro: 'Erro ao consultar o banco' });

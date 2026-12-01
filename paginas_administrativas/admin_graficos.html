@@ -35,7 +35,7 @@
                 <li><a href="admin_mensagens.html">Mensagens</a></li>
                 <li><a href="admin_consultas.html">Consultas</a></li>
                 <li><a href="admin_galeria.html">Galeria de Imagens</a></li>
-                <button class="botao_header" id="modo-escuro" onclick="alternarModo()"><i class="fa-solid fa-moon"></i></button>
+                <button class="botao_header" id="modo-escuro"><i class="fa-solid fa-moon"></i></button>
             </ul>
         </div>
     </header>
@@ -62,22 +62,27 @@
                 <h1>Visualização de Gráficos</h1>
                 <p>Visualize os gráficos do site da UPI.</p>
             </section>
-            <button id="btnGerarPDF">Gerar PDF alunos matriculados</button>
-
-            <div class="filtro_grafico">
-                <label for="ano"></label>
-                <select id="filtro_ano">
-                    <option value="">Todos os Anos</option>
-                    <option value="2023">2025</option>
-                    <option value="2024">2025</option>
-                    <option value="2025">2025</option>
-                    <option value="2026">2026</option>
-                </select>
-
-                <button id="botao_filtro_ano">Filtrar</button>
-
+            <div class="botoes_graficos_admin">
+                <button id="btnGerarPDF">Gerar PDF alunos matriculados</button>
+                <div class="filtro_grafico">
+                    <label for="ano"></label>
+                    <select id="filtro_ano">
+                        <option value="">Todos os Anos</option>
+                        <option value="2023">2023</option>
+                        <option value="2024">2024</option>
+                        <option value="2025">2025</option>
+                        <option value="2026">2026</option>
+                    </select>
+                    <button id="botao_filtro_ano">Filtrar</button>
+                </div>
             </div>
-
+            <div id="loading_graficos" class="loading">
+                <div class="loading_conteudo">
+                    <div class="spinner"></div>
+                    <h2>Gerando gráficos...</h2>
+                    <p>Aguarde enquanto processamos os dados.</p>
+                </div>
+            </div>
             <div>
                 <img id="grafico" alt="Gráficos">
             </div>

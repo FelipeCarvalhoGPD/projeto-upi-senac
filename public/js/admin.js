@@ -188,7 +188,8 @@ async function CronologicaInversa() {
 }
 
 const formAdicionarImg = document.getElementById('adicionarImagem');
-formAdicionarImg.addEventListener('submit', async(e)=>{
+if(formAdicionarImg){
+    formAdicionarImg.addEventListener('submit', async(e)=>{
     e.preventDefault();
  
     const arquivoImg = document.getElementById('arquivoImg').files[0];
@@ -198,8 +199,8 @@ formAdicionarImg.addEventListener('submit', async(e)=>{
         return;
     }
     if (!categoria) {
-    alert('Selecione uma categoria!');
-    return;
+        alert('Selecione uma categoria!');
+        return;
     }
  
     const dados = new FormData();
@@ -216,12 +217,16 @@ formAdicionarImg.addEventListener('submit', async(e)=>{
             throw new Error(resultado.erro)
         }
         alert(resultado.mensagem)
-    }
-    catch(erro){
+        await chamarImgAdmin('/api/galeria/admin');
+        document.getElementById('adicionarImagem').reset();
+
+    }catch(erro){
         console.log(erro)
         alert('erro de conexao, catch')
-    }
-})
+        }
+    })
+}
+
 
 const galeriaAdm = document.getElementById('galeriaAdm')
 galeriaAdm.innerHTML = ''
@@ -257,7 +262,6 @@ chamarImgAdmin();
  
 async function excluir(id){
     try{
-        console.log(id)
         const resp = await fetch('/api/excluir', {
             method: 'POST',
             headers: {'Content-Type':'application/json'},
@@ -268,12 +272,12 @@ async function excluir(id){
             throw new Error('erro na tentativa de conexão')
         }
         alert(resultado.mensagem)
-    }
-    catch(erro){
+        await chamarImgAdmin('/api/galeria/admin');
+    }catch(erro){
         console.log(erro)
         alert('erro, catch')
+        }
     }
-}
 
 galeriaAdm.addEventListener("click", (evento) => {
     const botao = evento.target.closest(".botaoExcluirImagem");
