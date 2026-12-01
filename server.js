@@ -12,6 +12,7 @@ import fs from 'node:fs';
 const app = express();
 const TEMPO_SESSAO = 15;
 const PORT = process.env.PORT || 3000;
+const PYTHON_URL = process.env.PYTHON_SERVICE_URL;
 
 if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32) {
     throw new Error("Faltou criar o segredo JWT")
@@ -95,35 +96,12 @@ const pool = mysql.createPool({
     password: process.env.DB_PASSWORD,
     database: process.env.DB_NAME,
     ssl: {
-    ca: fs.readFileSync('/etc/secrets/ca.pem', 'utf8')
+        ca: fs.readFileSync('/etc/secrets/ca.pem', 'utf8')
     },
     waitForConnections: true,
     connectionLimit: 5,
     queueLimit: 0
 });
-
-
-
-async function testarConexao() {
-    try {
-        const [resultado] = await pool.query(
-            'SELECT DATABASE() AS banco'
-        );
-
-        console.log('CONEXÃO COM AIVEN ESTABELECIDA!');
-        console.log('Banco conectado:', resultado[0].banco);
-
-    } catch (erro) {
-        console.error('ERRO AO CONECTAR COM AIVEN!');
-        console.error('Código:', erro.code);
-        console.error('Mensagem:', erro.message);
-
-        throw erro;
-    }
-}
-
-
-
 
 async function consultar(sql, valores = []) {
     const [resultado] = await pool.execute(sql, valores);
@@ -568,7 +546,7 @@ app.get('/api/graficos', verificarAdmin, async(req, res) => {
         const [alunosMatriculados] = await pool.execute(`
             SELECT dataMatricula, genero, dataNascimento, enderecoBairro, projeto, turno FROM alunosMatriculados    
         `)
-        const resp = await fetch('http://127.0.0.1:5001/graficos', {
+        const resp = await fetch(`${PYTHON_URL}/graficos`, {
             method: 'POST',
             headers: {'Content-Type':'application/json'},
             body: JSON.stringify({alunosMatriculados, ano: ano || null})
@@ -592,7 +570,7 @@ app.get("/api/admin/pdf", verificarAdmin, async (req, res) => {
             "SELECT * FROM alunosMatriculados ORDER BY id DESC"
         );
  
-        const resposta = await fetch("http://127.0.0.1:5001/pdf", {
+        const resposta = await fetch(`${PYTHON_URL}/pdf`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -623,20 +601,6 @@ app.get("/api/admin/pdf", verificarAdmin, async (req, res) => {
     }
 });
 
-
-
-
-async function iniciarServidor() {
-    try {
-        await testarConexao();
-
-        app.listen(PORT, '0.0.0.0', () => {
-            console.log(`Servidor rodando na porta ${PORT}`);
-        });
-
-    } catch (erro) {
-        process.exit(1);
-    }
-}
-
-iniciarServidor();
+app.listen(PORT, '0.0.0.0', () => {
+    console.log(`Servidor rodando na porta ${PORT}`);
+});
